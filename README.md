@@ -148,29 +148,817 @@ Health check: `GET /health`
 
 ## Estrutura do projeto
 
-```
-chronokairo-crm/
+```text
+AGENTS.md
+ai-sales
+├── comercial
+│   ├── AGENTS.md
+│   ├── app
+│   │   ├── api
+│   │   │   ├── bolsistas
+│   │   │   │   ├── route.ts
+│   │   │   ├── calendar-tool
+│   │   │   │   ├── route.ts
+│   │   │   ├── chat
+│   │   │   │   ├── jobs
+│   │   │   │   │   ├── [id]
+│   │   │   │   │   │   ├── route.ts
+│   │   │   │   ├── route.ts
+│   │   │   ├── chronokairoa-calendar
+│   │   │   │   ├── route.ts
+│   │   │   ├── chronokairoa-info
+│   │   │   │   ├── route.ts
+│   │   │   ├── conversations
+│   │   │   │   ├── [id]
+│   │   │   │   │   ├── route.ts
+│   │   │   │   ├── route.ts
+│   │   │   ├── matricula
+│   │   │   │   ├── draft
+│   │   │   │   │   ├── route.ts
+│   │   │   ├── notebook-guide
+│   │   │   │   ├── route.ts
+│   │   │   ├── ollama-setup
+│   │   │   │   ├── route.ts
+│   │   │   ├── proxy-models
+│   │   │   │   ├── route.ts
+│   │   │   ├── sources
+│   │   │   │   ├── route.ts
+│   │   │   │   ├── search
+│   │   │   │   │   ├── route.ts
+│   │   │   ├── web-search
+│   │   │   │   ├── route.ts
+│   │   ├── campus
+│   │   │   ├── page.tsx
+│   │   ├── chat
+│   │   │   ├── constants.ts
+│   │   │   ├── page.tsx
+│   │   ├── globals.css
+│   │   ├── history
+│   │   │   ├── page.tsx
+│   │   ├── layout.tsx
+│   │   ├── login
+│   │   │   ├── page.tsx
+│   │   ├── page.tsx
+│   │   ├── settings
+│   │   │   ├── page.tsx
+│   ├── CLAUDE.md
+│   ├── components
+│   │   ├── AppShell.tsx
+│   │   ├── Sidebar.tsx
+│   │   ├── TermsOfUseDialog.tsx
+│   ├── dev.ps1
+│   ├── docker-compose.yml
+│   ├── features
+│   │   ├── agent
+│   │   │   ├── index.md
+│   │   ├── atendimento-ao-cliente
+│   │   │   ├── index.md
+│   │   │   ├── index.ts
+│   │   │   ├── persona.ts
+│   │   ├── function-calling
+│   │   │   ├── backend.ts
+│   │   │   ├── frontend.ts
+│   │   │   ├── index.md
+│   │   │   ├── index.ts
+│   │   │   ├── sectors
+│   │   │   │   ├── comercial.ts
+│   │   │   │   ├── financeiro.ts
+│   │   │   │   ├── index.ts
+│   │   │   │   ├── marketing.ts
+│   │   │   │   ├── operacional.ts
+│   │   ├── hibrida
+│   │   │   ├── index.md
+│   │   ├── index.md
+│   │   ├── mcp
+│   │   │   ├── index.md
+│   │   ├── memoria-persistente
+│   │   │   ├── index.md
+│   │   ├── multiagente
+│   │   │   ├── index.md
+│   │   ├── orquestrador-de-ferramentas
+│   │   │   ├── index.md
+│   │   ├── rag
+│   │   │   ├── index.md
+│   │   ├── workflow-deterministico
+│   │   │   ├── index.md
+│   ├── .gitattributes
+│   ├── .gitignore
+│   ├── index.md
+│   ├── index.ts
+│   ├── instrumentation.ts
+│   ├── lib
+│   │   ├── chronokat-auth.ts
+│   │   ├── bolsistas.ts
+│   │   ├── calendar-rag.ts
+│   │   ├── chat-queue.ts
+│   │   ├── chronokairoa-context.ts
+│   │   ├── conversations.ts
+│   │   ├── matricula
+│   │   │   ├── extract.ts
+│   │   │   ├── index.ts
+│   │   │   ├── types.ts
+│   │   │   ├── validation.ts
+│   │   ├── ollama-ocr.ts
+│   │   ├── postgres.ts
+│   │   ├── sources
+│   │   │   ├── extractor.ts
+│   │   │   ├── factory.ts
+│   │   │   ├── json-store.ts
+│   │   │   ├── store.ts
+│   │   │   ├── web-search.ts
+│   ├── next.config.ts
+│   ├── package.json
+│   ├── postcss.config.ts
+│   ├── public
+│   │   ├── logo.png
+│   ├── README.md
+│   ├── source-index.md
+│   ├── tailwind.config.ts
+│   ├── tsconfig.json
+├── vendas
+│   ├── app
+│   │   ├── api
+│   │   │   ├── chat
+│   │   │   │   ├── route.ts
+│   │   ├── chat
+│   │   │   ├── constants.ts
+│   │   │   ├── page.tsx
+│   │   ├── globals.css
+│   │   ├── layout.tsx
+│   │   ├── page.tsx
+│   ├── Dockerfile
+│   ├── features
+│   │   ├── function-calling
+│   │   │   ├── sectors
+│   │   │   │   ├── vendas.ts
+│   ├── .gitignore
+│   ├── next.config.ts
+│   ├── package.json
+│   ├── postcss.config.ts
+│   ├── tailwind.config.ts
+│   ├── tsconfig.json
+application
+├── agenda.api.ts
+├── clientes.service.ts
+├── contacts.api.ts
+├── contratos.api.ts
+├── crm.use-cases.ts
+├── deals.api.ts
+├── formularios.api.ts
+├── legacy
+│   ├── formularios.api.ts
+├── legacy-importer.ts
+│   ├── origemLead.api.ts
+├── origemLead.api.ts
+├── ports
+│   ├── crm-port.ts
+│   ├── lead-repository-port.ts
+├── propostas.api.ts
 ├── README.md
-├── LICENSE
-├── package.json
-├── .env.example
-├── supabase/
-│   └── schema.sql          # Schema SQL para aplicar no Supabase
-└── src/
-    ├── index.js            # Servidor Express + rotas
-    ├── shared/
-    │   ├── supabase.js     # Cliente Supabase (anon + service role)
-    │   └── models.js       # Schemas Joi de validação
-    ├── prospecting/        # Módulo de prospecção (leads)
-    │   ├── routes.js
-    │   └── controller.js
-    ├── meetings/           # Módulo de reuniões de venda
-    │   ├── routes.js
-    │   └── controller.js
-    └── contracts/          # Módulo de fechamento de contratos
-        ├── routes.js
-        └── controller.js
+├── repositories.ts
+├── trafficLeads.api.ts
+├── use-cases
+│   ├── commercial-daily.ts
+│   ├── commercial-followup.ts
+│   ├── create-lead.ts
+│   ├── execute-commercial-daily.ts
+│   ├── execute-commercial-followup.ts
+│   ├── prepare-followups.ts
+│   ├── __tests__
+│   ├── update-lead.ts
+App.tsx
+capacitor.config.json
+CHANGELOG.md
+CLAUDE.md
+CODE_OF_CONDUCT.md
+components
+├── BotsSection.tsx
+config
+├── env.ts
+├── marketing.ts
+├── navigation.ts
+├── next-config.ts
+├── theme.css
+CONTRIBUTING.md
+crm
+├── infra
+│   ├── vps-backend
+│   │   ├── easypanel
+│   │   │   ├── initdb
+│   │   │   │   ├── 20260817050000_bank_reconciliation.sql
+.dev.vars.example
+docs
+├── adr
+│   ├── 0001-server-runtime-over-static-export.md
+│   ├── 0002-hexagonal-marketing-email-capability.md
+│   ├── 0003-consolidacao-repositorios-vendas.md
+│   ├── 0004-debitos-tecnicos-migracao-platform.md
+│   ├── 0005-adocao-capacidades-restantes-platform.md
+│   ├── 0006-estrutura-hexagonal-plana.md
+│   ├── 0007-absorcao-legado-thinktrack-nexus-forge.md
+│   ├── 0008-desacoplamento-de-marketing-e-integracao-por-eventos.md
+│   ├── 0009-native-lead-management.md
+│   ├── 0010-leads-oportunidades-pipeline.md
+│   ├── 0011-marketing-dedicado.md
+│   ├── 0012-sales-workspace.md
+│   ├── 0013-sidebar-account.md
+│   ├── 0014-ios15-on-device-build.md
+│   ├── independent-repository.md
+├── ADR_LOG.md
+│   ├── README.md
+├── legacy
+├── legacy-standalone
+│   ├── AGENTS.md
+│   ├── .env.example
+│   ├── next.config.ts
+│   ├── package.json
+│   ├── README.md
+│   ├── src
+│   │   ├── app
+│   │   │   ├── clientes
+│   │   │   │   ├── page.tsx
+│   │   │   ├── dashboard
+│   │   │   │   ├── page.tsx
+│   │   │   ├── empresas
+│   │   │   │   ├── page.tsx
+│   │   │   ├── globals.css
+│   │   │   ├── layout.tsx
+│   │   │   ├── leads
+│   │   │   │   ├── page.tsx
+│   │   │   ├── oportunidades
+│   │   │   │   ├── page.tsx
+│   │   │   ├── page.tsx
+│   │   │   ├── pipeline
+│   │   │   │   ├── page.tsx
+│   │   │   ├── propostas
+│   │   │   │   ├── page.tsx
+│   ├── tsconfig.json
+│   ├── vendas
+│   │   ├── eslint.config.ts
+│   │   ├── ESTRUTURA_PROJETOS.md
+│   │   ├── jsconfig.json
+│   │   ├── next.config.ts
+│   │   ├── package.json
+│   │   ├── README.md
+├── recovery
+│   ├── vps-backend-manifest.json
+domain
+├── bots.ts
+├── commercial.ts
+├── company-branches.ts
+├── entities.ts
+├── geography.ts
+├── icp.ts
+├── lead-discovery.ts
+├── lead-management.ts
+├── opportunity-pipeline.ts
+├── organization.types.ts
+├── README.md
+├── sales-workspace.ts
+├── types.ts
+_dossie_crm.md
+.env.example
+.gitignore
+icon.svg
+index.ts
+infra
+├── browser
+│   ├── ios15-polyfills.ts
+│   ├── legacy-import.adapter.ts
+├── http
+│   ├── ClienteFormModal.tsx
+│   ├── OrganizationSettings.tsx
+│   ├── pages
+│   │   ├── Agenda.tsx
+│   │   ├── Calculadora.tsx
+│   │   ├── Campanhas.tsx
+│   │   ├── Clientes.tsx
+│   │   ├── Contratos.tsx
+│   │   ├── FollowUps.tsx
+│   │   ├── Formularios.tsx
+│   │   ├── FunilVendas.tsx
+│   │   ├── Leads.tsx
+│   │   ├── OrigemLead.tsx
+│   │   ├── Propostas.tsx
+│   │   ├── README.md
+├── in-memory
+│   ├── customers.repository.ts
+│   ├── leads.repository.ts
+│   ├── opportunities.repository.ts
+│   ├── repositories.ts
+├── supabase
+│   ├── company-branches.repository.ts
+│   ├── company-people.repository.ts
+│   ├── customers.repository.ts
+│   ├── follow-ups.repository.ts
+│   ├── icp-leads.repository.ts
+│   ├── lead-activities.repository.ts
+│   ├── lead-repository.ts
+│   ├── leads.repository.ts
+│   ├── opportunities.repository.ts
+│   ├── proposals.repository.ts
+│   ├── review-drafts.repository.ts
+│   ├── sales-workspace.repository.ts
+│   ├── segmentation.repository.ts
+│   ├── tests
+│   │   ├── company-branches.sql
+├── vps-backend
+│   ├── easypanel
+│   │   ├── docker-compose.yml
+│   │   ├── gateway-nginx.conf
+│   │   ├── initdb
+│   │   │   ├── 20260809000000_core_saas_initial.sql
+│   │   │   ├── 20260809010000_multitenant_rls_schema.sql
+│   │   │   ├── 20260809020000_core_domain_schema.sql
+│   │   │   ├── 20260809030000_finance_core_schema.sql
+│   │   │   ├── 20260809040000_crm_core_schema.sql
+│   │   │   ├── 20260809050000_contracts_billing_schema.sql
+│   │   │   ├── 20260809060000_projects_timesheet_schema.sql
+│   │   │   ├── 20260809070000_bi_reporting_views.sql
+│   │   │   ├── 20260809080000_ai_tool_audit_schema.sql
+│   │   │   ├── 20260809090000_ai_workspace_schema.sql
+│   │   │   ├── 20260815000000_crm_lead_import_fields.sql
+│   │   │   ├── 20260815010000_opportunity_internal_registration.sql
+│   │   │   ├── 20260815020000_postgrest_role_grants.sql
+│   │   │   ├── 20260815030000_organization_metadata.sql
+│   │   │   ├── 20260815040000_bi_revenue_metrics_fix.sql
+│   │   │   ├── 20260815050000_project_known_revenue.sql
+│   │   │   ├── 20260816000000_service_invoices_schema.sql
+│   │   │   ├── 20260816010000_service_invoice_payment_status.sql
+│   │   │   ├── 20260816020000_invoice_receivable_reconciliation.sql
+│   │   │   ├── 20260816030000_legal_cases_schema.sql
+│   │   │   ├── 20260816040000_legal_case_document_details.sql
+│   │   │   ├── 20260817000000_ssh_keys_vault.sql
+│   │   │   ├── 20260817003000_teams_sprints_bi_reports.sql
+│   │   │   ├── 20260817010000_devops_rbac_servers.sql
+│   │   │   ├── 20260817020000_devops_pipelines_monitors.sql
+│   │   │   ├── 20260817030000_audit_logs.sql
+│   │   │   ├── 20260817040000_devops_deploy_features.sql
+│   │   │   ├── 20260817050000_bank_reconciliation.sql
+│   │   │   ├── 20260817060000_customers_crm_extension.sql
+│   │   │   ├── 20260818000000_automation_rules_schema.sql
+│   │   │   ├── 20260819010000_suporte_ativos_schema.sql
+│   │   │   ├── 20260819030000_compliance_schema.sql
+│   │   │   ├── 20260829010000_user_ai_provider_credentials.sql
+│   │   │   ├── 20260903010000_crm_marketing_email.sql
+│   │   │   ├── 20260903020000_transactional_email.sql
+│   │   │   ├── 20261003000000_access_control_and_vault.sql
+│   │   │   ├── 20261005000000_restrict_support_compliance_rls.sql
+│   │   │   ├── 20261006040000_ops_records.sql
+│   │   │   ├── 20261007190000_crm_sales_workspace.sql
+│   │   │   ├── 20261007210000_support_commercial_gateway.sql
+│   │   │   ├── 9999-zz-onboarding.sql
+│   ├── nginx
+│   │   ├── crm-2053.conf
+│   ├── README.md
+│   ├── RUNTIME-ARTIFACTS.md
+│   ├── systemd
+│   │   ├── crm-auth.service
+│   │   ├── crm-postgrest.service
+LICENSE
+logo.svg
+manifest.tsx
+next.config.mjs
+package.json
+pnpm-workspace.yaml
+public
+├── favicon.ico
+README.md
+SECURITY.md
+shared
+├── supabase.ts
+src
+├── app
+│   ├── api
+│   │   ├── health
+│   │   │   ├── route.ts
+│   │   ├── leads
+│   │   │   ├── discover
+│   │   │   │   ├── route.ts
+│   │   │   ├── [id]
+│   │   │   │   ├── route.ts
+│   │   │   ├── route.ts
+│   │   │   ├── send-email
+│   │   │   │   ├── route.ts
+│   │   ├── outbox
+│   │   │   ├── webhook
+│   │   │   │   ├── route.ts
+│   │   ├── ready
+│   │   │   ├── route.ts
+│   │   ├── version
+│   │   │   ├── route.ts
+│   ├── cadencias
+│   │   ├── page.tsx
+│   ├── clientes
+│   │   ├── page.tsx
+│   ├── comercial
+│   │   ├── abordagens
+│   │   │   ├── page.tsx
+│   │   ├── campanhas
+│   │   │   ├── page.tsx
+│   │   ├── conversoes
+│   │   │   ├── page.tsx
+│   │   ├── follow-ups
+│   │   │   ├── page.tsx
+│   │   ├── icp
+│   │   │   ├── page.tsx
+│   │   ├── metas
+│   │   │   ├── page.tsx
+│   │   ├── scoring
+│   │   │   ├── page.tsx
+│   ├── contatos
+│   │   ├── page.tsx
+│   ├── dashboard
+│   │   ├── page.tsx
+│   ├── empresas
+│   │   ├── page.tsx
+│   ├── favicon.ico
+│   ├── globals.css
+│   ├── layout.tsx
+│   ├── leads
+│   │   ├── enrichment
+│   │   │   ├── page.tsx
+│   │   ├── [id]
+│   │   │   ├── edit
+│   │   │   │   ├── form.tsx
+│   │   │   │   ├── page.tsx
+│   │   │   ├── page.tsx
+│   │   ├── nova
+│   │   │   ├── page.tsx
+│   │   ├── page.tsx
+├── application
+│   ├── agenda.api.ts
+│   ├── clientes.service.ts
+│   ├── contacts.api.ts
+│   ├── contratos.api.ts
+│   ├── crm.use-cases.ts
+│   ├── deals.api.ts
+│   ├── formularios.api.ts
+│   ├── legacy
+│   │   ├── formularios.api.ts
+│   ├── legacy-importer.ts
+│   │   ├── origemLead.api.ts
+│   ├── origemLead.api.ts
+│   ├── propostas.api.ts
+│   ├── README.md
+│   ├── repositories.ts
+│   ├── trafficLeads.api.ts
+│   ├── marketing
+│   │   ├── atribuicao
+│   │   │   ├── page.tsx
+│   │   ├── campanhas
+│   │   │   ├── page.tsx
+│   │   ├── formularios
+│   │   │   ├── page.tsx
+│   │   ├── landing-pages
+│   │   │   ├── page.tsx
+│   │   ├── lead-scoring
+│   │   │   ├── page.tsx
+│   │   ├── page.tsx
+│   │   ├── segmentacao
+│   │   │   ├── page.tsx
+│   │   ├── seo
+│   │   │   ├── page.tsx
+│   │   ├── tracking
+│   │   │   ├── page.tsx
+│   │   ├── utm
+│   │   │   ├── page.tsx
+│   │   ├── whatsapp
+│   │   │   ├── page.tsx
+│   ├── native-diag.ts
+│   ├── not-found.tsx
+│   ├── oportunidades
+│   │   ├── page.tsx
+│   ├── orcamentos
+│   │   ├── page.tsx
+│   ├── page.tsx
+│   ├── pipeline
+│   │   ├── page.tsx
+│   ├── platform-tokens.css
+│   ├── proposta
+│   │   ├── page.tsx
+│   ├── propostas
+│   │   ├── page.tsx
+│   ├── prospect-research
+│   │   ├── page.tsx
+│   ├── sales-forecast
+│   │   ├── page.tsx
+│   ├── vendas
+│   │   ├── fechamentos
+│   │   │   ├── page.tsx
+│   │   ├── negociacao
+│   │   │   ├── page.tsx
+│   │   ├── page.tsx
+│   │   ├── produtos
+│   │   │   ├── page.tsx
+│   │   ├── servicos
+│   │   │   ├── page.tsx
+├── config
+│   ├── marketing.ts
+│   ├── navigation.ts
+├── contracts
+│   ├── controller.js
+│   ├── routes.js
+├── domain
+│   ├── company-branches.ts
+│   ├── entities.ts
+│   ├── geography.ts
+│   ├── icp.ts
+│   ├── lead-discovery.ts
+│   ├── lead-management.ts
+│   ├── opportunity-pipeline.ts
+│   ├── organization.types.ts
+│   ├── README.md
+├── domains
+│   ├── sales-workspace.ts
+│   ├── crm
+│   │   ├── chronokat-shared.ts
+│   │   ├── application
+│   │   │   ├── crm.use-cases.ts
+│   │   │   ├── ports
+│   │   │   │   ├── crm-port.ts
+│   │   ├── entities.ts
+│   ├── types.ts
+├── index.js
+├── infra
+│   ├── browser
+│   │   ├── legacy-import.adapter.ts
+│   ├── http
+│   │   ├── ClienteFormModal.tsx
+│   │   ├── OrganizationSettings.tsx
+│   │   ├── pages
+│   │   │   ├── Agenda.tsx
+│   │   │   ├── Calculadora.tsx
+│   │   │   ├── Campanhas.tsx
+│   │   │   ├── Clientes.tsx
+│   │   │   ├── Contratos.tsx
+│   │   │   ├── FollowUps.tsx
+│   │   │   ├── Formularios.tsx
+│   │   │   ├── FunilVendas.tsx
+│   │   │   ├── Leads.tsx
+│   │   │   ├── OrigemLead.tsx
+│   │   │   ├── Propostas.tsx
+│   │   │   ├── README.md
+│   ├── in-memory
+│   │   ├── repositories.ts
+├── infrastructure
+│   ├── services
+│   │   ├── entity-creation.ts
+│   ├── supabase
+│   │   ├── client.ts
+│   │   ├── repositories
+│   │   │   ├── customer.repository.ts
+│   │   │   ├── deal.repository.ts
+│   │   │   ├── lead.repository.ts
+│   │   │   ├── outbox.repository.ts
+│   ├── supabase
+│   │   ├── company-branches.repository.ts
+│   │   ├── company-people.repository.ts
+│   │   ├── customers.repository.ts
+│   │   ├── follow-ups.repository.ts
+│   │   ├── icp-leads.repository.ts
+│   │   ├── lead-activities.repository.ts
+│   │   ├── leads.repository.ts
+│   │   ├── opportunities.repository.ts
+│   │   ├── proposals.repository.ts
+│   │   ├── sales-workspace.repository.ts
+│   │   ├── segmentation.repository.ts
+├── instrumentation-client.ts
+├── meetings
+│   ├── controller.js
+│   ├── routes.js
+├── modules
+│   ├── ai-sales
+│   │   ├── comercial
+│   │   │   ├── next.config.ts
+│   │   │   ├── postcss.config.ts
+│   │   │   ├── src
+│   │   │   │   ├── app
+│   │   │   │   │   ├── api
+│   │   │   │   │   │   ├── bolsistas
+│   │   │   │   │   │   │   ├── route.ts
+│   │   │   │   │   │   ├── calendar-tool
+│   │   │   │   │   │   │   ├── route.ts
+│   │   │   │   │   │   ├── chat
+│   │   │   │   │   │   │   ├── jobs
+│   │   │   │   │   │   │   │   ├── [id]
+│   │   │   │   │   │   │   │   │   ├── route.ts
+│   │   │   │   │   │   │   ├── route.ts
+│   │   │   │   │   │   ├── chronokairoa-calendar
+│   │   │   │   │   │   │   ├── route.ts
+│   │   │   │   │   │   ├── chronokairoa-info
+│   │   │   │   │   │   │   ├── route.ts
+│   │   │   │   │   │   ├── conversations
+│   │   │   │   │   │   │   ├── [id]
+│   │   │   │   │   │   │   │   ├── route.ts
+│   │   │   │   │   │   │   ├── route.ts
+│   │   │   │   │   │   ├── matricula
+│   │   │   │   │   │   │   ├── draft
+│   │   │   │   │   │   │   │   ├── route.ts
+│   │   │   │   │   │   ├── notebook-guide
+│   │   │   │   │   │   │   ├── route.ts
+│   │   │   │   │   │   ├── ollama-setup
+│   │   │   │   │   │   │   ├── route.ts
+│   │   │   │   │   │   ├── proxy-models
+│   │   │   │   │   │   │   ├── route.ts
+│   │   │   │   │   │   ├── sources
+│   │   │   │   │   │   │   ├── route.ts
+│   │   │   │   │   │   │   ├── search
+│   │   │   │   │   │   │   │   ├── route.ts
+│   │   │   │   │   │   ├── web-search
+│   │   │   │   │   │   │   ├── route.ts
+│   │   │   │   │   ├── campus
+│   │   │   │   │   │   ├── page.tsx
+│   │   │   │   │   ├── chat
+│   │   │   │   │   │   ├── constants.ts
+│   │   │   │   │   │   ├── page.tsx
+│   │   │   │   │   ├── history
+│   │   │   │   │   │   ├── page.tsx
+│   │   │   │   │   ├── layout.tsx
+│   │   │   │   │   ├── login
+│   │   │   │   │   │   ├── page.tsx
+│   │   │   │   │   ├── page.tsx
+│   │   │   │   │   ├── settings
+│   │   │   │   │   │   ├── page.tsx
+│   │   │   │   ├── components
+│   │   │   │   │   ├── AppShell.tsx
+│   │   │   │   │   ├── Sidebar.tsx
+│   │   │   │   │   ├── TermsOfUseDialog.tsx
+│   │   │   │   ├── features
+│   │   │   │   │   ├── atendimento-ao-cliente
+│   │   │   │   │   │   ├── index.ts
+│   │   │   │   │   │   ├── persona.ts
+│   │   │   │   │   ├── function-calling
+│   │   │   │   │   │   ├── backend.ts
+│   │   │   │   │   │   ├── frontend.ts
+│   │   │   │   │   │   ├── index.ts
+│   │   │   │   │   │   ├── sectors
+│   │   │   │   │   │   │   ├── comercial.ts
+│   │   │   │   │   │   │   ├── financeiro.ts
+│   │   │   │   │   │   │   ├── index.ts
+│   │   │   │   │   │   │   ├── marketing.ts
+│   │   │   │   │   │   │   ├── operacional.ts
+│   │   │   │   ├── index.ts
+│   │   │   │   ├── instrumentation.ts
+│   │   │   │   ├── lib
+│   │   │   │   │   ├── chronokat-auth.ts
+│   │   │   │   │   ├── bolsistas.ts
+│   │   │   │   │   ├── calendar-rag.ts
+│   │   │   │   │   ├── chat-queue.ts
+│   │   │   │   │   ├── chronokairoa-context.ts
+│   │   │   │   │   ├── conversations.ts
+│   │   │   │   │   ├── matricula
+│   │   │   │   │   │   ├── extract.ts
+│   │   │   │   │   │   ├── index.ts
+│   │   │   │   │   │   ├── types.ts
+│   │   │   │   │   │   ├── validation.ts
+│   │   │   │   │   ├── ollama-ocr.ts
+│   │   │   │   │   ├── postgres.ts
+│   │   │   │   │   ├── sources
+│   │   │   │   │   │   ├── extractor.ts
+│   │   │   │   │   │   ├── factory.ts
+│   │   │   │   │   │   ├── json-store.ts
+│   │   │   │   │   │   ├── store.ts
+│   │   │   │   │   │   ├── web-search.ts
+│   │   │   ├── tailwind.config.ts
+│   │   ├── vendas
+│   │   │   ├── next.config.ts
+│   │   │   ├── postcss.config.ts
+│   │   │   ├── src
+│   │   │   │   ├── app
+│   │   │   │   │   ├── api
+│   │   │   │   │   │   ├── chat
+│   │   │   │   │   │   │   ├── route.ts
+│   │   │   │   │   ├── chat
+│   │   │   │   │   │   ├── constants.ts
+│   │   │   │   │   │   ├── page.tsx
+│   │   │   │   │   ├── layout.tsx
+│   │   │   │   │   ├── page.tsx
+│   │   │   │   ├── features
+│   │   │   │   │   ├── function-calling
+│   │   │   │   │   │   ├── sectors
+│   │   │   │   │   │   │   ├── vendas.ts
+│   │   │   ├── tailwind.config.ts
+├── prospecting
+│   ├── controller.js
+│   ├── routes.js
+├── shared
+│   ├── database.js
+│   ├── models.js
+│   ├── supabase.js
+│   ├── supabase.ts
+├── types
+│   ├── express.d.ts
+│   ├── jspdf.d.ts
+│   ├── pg.d.ts
+├── ui
+│   ├── components
+│   │   ├── CadencesWorkspace.tsx
+│   │   ├── CatalogList.tsx
+│   │   ├── ComOrcamentosLayout.tsx
+│   │   ├── CompanyBranchesPanel.tsx
+│   │   ├── CompanyPeopleDirectory.tsx
+│   │   ├── CompanyPeoplePanel.tsx
+│   │   ├── ComVendasLayout.tsx
+│   │   ├── contact-detail-panel.tsx
+│   │   ├── CrmAccessShell.tsx
+│   │   ├── CrmClientesLayout.tsx
+│   │   ├── CrmContatosLayout.tsx
+│   │   ├── CrmLayout.tsx
+│   │   ├── CrmOportunidadesLayout.tsx
+│   │   ├── CrmPropostasLayout.tsx
+│   │   ├── CrmSidebar.tsx
+│   │   ├── CustomersWorkspace.tsx
+│   │   ├── DiscordChat.tsx
+│   │   ├── FollowUpsWorkspace.tsx
+│   │   ├── GoalsWorkspace.tsx
+│   │   ├── LeadConversionDialog.tsx
+│   │   ├── LeadForm.tsx
+│   │   ├── LeadQuickView.tsx
+│   │   ├── LeadsHeader.tsx
+│   │   ├── LeadsTable.tsx
+│   │   ├── MarketingHandoff.tsx
+│   │   ├── OpportunitiesWorkspace.tsx
+│   │   ├── PanelResizeHandle.tsx
+│   │   ├── ProposalsWorkspace.tsx
+│   │   ├── PublicProposal.tsx
+│   │   ├── SalesDashboard.tsx
+│   │   ├── SalesUi.tsx
+│   │   ├── SegmentationDashboard.tsx
+│   │   ├── SidebarAccount.tsx
+│   ├── data
+│   │   ├── contacts-data.ts
+│   ├── hooks
+│   │   ├── useCrm.ts
+│   │   ├── useCustomers.ts
+│   │   ├── useFollowUps.ts
+│   │   ├── useLeads.ts
+│   │   ├── useOrganization.ts
+│   │   ├── useProposals.ts
+│   │   ├── useSalesWorkspace.ts
+│   ├── lib
+│   │   ├── format.ts
+│   ├── providers
+│   │   ├── OrganizationProvider.tsx
+supabase
+├── schema.sql
+tests
+├── setup.ts
+TODO.md
+tsconfig.json
+ui
+├── components
+│   ├── CadencesWorkspace.tsx
+│   ├── CatalogList.tsx
+│   ├── ComOrcamentosLayout.tsx
+│   ├── CompanyBranchesPanel.tsx
+│   ├── CompanyPeopleDirectory.tsx
+│   ├── CompanyPeoplePanel.tsx
+│   ├── ComVendasLayout.tsx
+│   ├── contact-detail-panel.tsx
+│   ├── CrmAccessShell.tsx
+│   ├── CrmClientesLayout.tsx
+│   ├── CrmContatosLayout.tsx
+│   ├── CrmLayout.tsx
+│   ├── CrmOportunidadesLayout.tsx
+│   ├── CrmPropostasLayout.tsx
+│   ├── CrmSidebar.tsx
+│   ├── CustomersWorkspace.tsx
+│   ├── DiscordChat.tsx
+│   ├── FollowUpsWorkspace.tsx
+│   ├── GoalsWorkspace.tsx
+│   ├── LeadConversionDialog.tsx
+│   ├── LeadForm.tsx
+│   ├── LeadQuickView.tsx
+│   ├── LeadsHeader.tsx
+│   ├── LeadsTable.tsx
+│   ├── MarketingHandoff.tsx
+│   ├── OpportunitiesWorkspace.tsx
+│   ├── PanelResizeHandle.tsx
+│   ├── ProposalsWorkspace.tsx
+│   ├── PublicProposal.tsx
+│   ├── ReviewedOutreachDrafts.tsx
+│   ├── SalesDashboard.tsx
+│   ├── SalesUi.tsx
+│   ├── SegmentationDashboard.tsx
+│   ├── SidebarAccount.tsx
+├── data
+│   ├── contacts-data.ts
+├── hooks
+│   ├── useCrm.ts
+│   ├── useCustomers.ts
+│   ├── useFollowUps.ts
+│   ├── useLeads.ts
+│   ├── useOrganization.ts
+│   ├── useProposals.ts
+│   ├── useSalesWorkspace.ts
+├── lib
+│   ├── format.ts
+├── providers
+│   ├── OrganizationProvider.tsx
+wrangler.jsonc
 ```
+
 
 ## Roadmap
 
