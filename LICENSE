@@ -1,20 +1,21 @@
-PROPRIETÁRIO — CHRONOKAIRO
-Copyright (c) 2026 ChronoKairo. Todos os direitos reservados.
+MIT License
 
-Este software e seu código-fonte são propriedade exclusiva da ChronoKairo e
-estão protegidos por lei de propriedade intelectual, incluindo direitos
-autorais, patentes, marcas e segredo comercial.
+Copyright (c) 2026 Chronokairo
 
-NENHUMA LICENÇA É CONCEDIDA. A ChronoKairo não concede, por este documento nem
-por qualquer outro, licença de uso, cópia, modificação, distribuição,
-sublicenciamento, publicação ou obra derivada. Qualquer uso deste código exige
-autorização prévia e por escrito da ChronoKairo.
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-Isenções e exceções serão definidas apenas em documento assinado pela
-ChronoKairo, caso a caso. A ausência de uma licença aberta aqui é
-intencional: a licença padrão do grupo é proprietária.
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
-SPDX-License-Identifier: LicenseRef-ChronoKairo-Proprietary
-
-- Website: https://chronokairo.com
-- Grupo GitLab: https://gitlab.com/chronokairo
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
