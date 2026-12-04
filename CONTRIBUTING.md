@@ -1,99 +1,53 @@
-# Contribuindo — ChronoKairo
+# Contribuindo
 
-Este guia define o padrão de todos os repositórios do grupo
-[`chronokairo`](https://gitlab.com/chronokairo) no GitLab.
+Obrigado por considerar contribuir com o Chronokairo CRM!
 
-## Antes de começar
+## Como contribuir
 
-1. Confirme que a mudança cabe no escopo deste repositório. Se precisar
-   mexer em outro repo do grupo, abra issue aqui antes com o vínculo.
-2. Verifique se já existe issue ou MR aberta para o mesmo assunto.
-3. Este código é **proprietário** (ver [`LICENSE`](LICENSE)). Não redistribua,
-   publique nem use fora da ChronoKairo.
+1. Faça um fork deste repositório
+2. Crie uma branch a partir de `main`:
+   ```bash
+   git checkout -b feature/sua-feature
+   ```
+3. Faça suas alterações e commit:
+   ```bash
+   git commit -m "feat: descrição da alteração"
+   ```
+4. Faça push para a sua branch:
+   ```bash
+   git push origin feature/sua-feature
+   ```
+5. Abra um Pull Request neste repositório
 
-## Fluxo de trabalho
+## Padrões de commit
 
-A branch padrão é **protegida** e não aceita push direto.
+Usamos commits no estilo Conventional Commits:
 
-```bash
-# 1. Branch topical a partir da branch padrão
-git switch -c feat/minha-mudanca
+- `feat:` — nova funcionalidade
+- `fix:` — correção de bug
+- `docs:` — alterações na documentação
+- `style:` — formatação de código (ponto e vírgula, aspas, etc.)
+- `refactor:` — refatoração de código sem mudar comportamento
+- `test:` — adição ou correção de testes
+- `chore:` — tarefas de manutenção (dependências, CI, etc.)
 
-# 2. Commits seguindo Conventional Commits
-git add -A && git commit
+Exemplo: `feat: adiciona filtro de score mínimo nos leads`
 
-# 3. Publica e abre o MR pela CLI
-git push -u origin feat/minha-mudanca
-glab mr create --fill \
-  --title "feat(escopo): resumo da mudança" \
-  --description "O que muda, por quê e como validar." \
-  --target-branch main --remove-source-branch
-```
+## Regras do projeto
 
-## Commits
+- O CRM permanece focado exclusivamente em **prospecção, reuniões de venda e fechamento de contratos**.
+- Não adicione módulos de marketing, helpdesk, faturamento ou ERP.
+- Mantenha o código em inglês para variáveis e funções; a documentação e mensagens de erro podem ser em português.
+- Todas as rotas devem ter validação com Joi.
 
-Use [Conventional Commits](https://www.conventionalcommits.org/pt-br/):
-`tipo(escopo): descrição`.
+## Reportando bugs
 
-| Tipo | Uso |
-| :--- | :--- |
-| `feat` | funcionalidade nova |
-| `fix` | correção de bug |
-| `docs` | documentação |
-| `refactor` | mudança de estrutura sem alterar comportamento |
-| `perf` | performance |
-| `test` | testes |
-| `build`, `ci` | build e pipeline |
-| `chore` | manutenção sem impacto de código |
-| `revert` | reversão |
+Abra uma issue descrevendo:
+- O que você esperava que acontecesse
+- O que aconteceu de fato
+- Passos para reproduzir
+- Ambiente (Node.js, SO, etc.)
 
-Regras:
+## Licença
 
-- Escopo é opcional, curto, minúsculas e sem espaço: `feat(auth)`, `fix(ui)`.
-- Descrição no imperativo, sem ponto final, até ~72 caracteres.
-- O corpo explica **por quê** quando a mudança não for óbvia.
-- Referencie issue ou ADR no corpo: `Closes #123`, `Refs: ADR-0027`.
-- **Um commit faz uma coisa.** Não misture refactor com mudança de
-  comportamento no mesmo commit.
-
-## Branches
-
-| Padrão | Uso |
-| :--- | :--- |
-| `main` / `master` | Branch padrão, protegida, sempre em estado released |
-| `feat/`, `fix/`, `refactor/`, `docs/`, `chore/` | prefixadas pelo tipo |
-| `claude/`, `ck/` | branch de trabalho assistido por agente |
-
-## Merge requests
-
-- Abra MR mesmo para mudanças pequenas; push direto na branch padrão é
-  bloqueado.
-- Título no formato de Conventional Commits, igual ao commit.
-- Descreva: **o que** muda, **por quê**, **como validar**.
-- Marque **Draft** enquanto não estiver pronto para revisão.
-- Auto-merge só com pipeline verde e ao menos uma aprovação.
-- Resolva todos os comentários antes de mergear.
-
-## Checklist antes de pedir revisão
-
-- [ ] `README.md` atualizado se mudou setup, uso ou arquitetura pública
-- [ ] `CHANGELOG.md` recebeu entrada em `## [Não lançado]`
-- [ ] Commits seguem Conventional Commits
-- [ ] Sem segredos, credenciais, `.env` ou dados de cliente no diff
-- [ ] Lint, typecheck e testes passam localmente
-- [ ] Mudança de contrato ou arquitetura registrada em `docs/adr/`
-
-## Decisões de arquitetura
-
-Mudanças estruturais — novo repo, mudança de contrato entre repos, escolha de
-tecnologia, depreciação — não são MRs comuns. São **ADRs** em `docs/adr/`,
-indexados em `docs/ADR_LOG.md`. Siga o formato já usado no repositório e peça
-revisão de arquitetura.
-
-## Problemas de segurança
-
-Não abra issue pública. Veja [`SECURITY.md`](SECURITY.md).
-
-## Código de conduta
-
-Participação sujeita ao [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
+Ao contribuir, você concorda que suas contribuições estarão sob a [MIT License](LICENSE).
