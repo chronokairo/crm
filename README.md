@@ -1,3 +1,5 @@
+![Chronokairo CRM Logo](logo.svg)
+
 # Chronokairo CRM
 
 CRM leve e de propósito único, focado **exclusivamente** no funil de vendas:
@@ -33,19 +35,19 @@ CRMs tradicionais tentam fazer tudo (marketing, suporte, faturamento, ERP) e aca
 
 ## Principais recursos
 
-### 🎯 Prospecção (`/leads`)
+### Prospecção (`/leads`)
 - Cadastro de leads com nome, e-mail, telefone, empresa e fonte (`indicação`, `outbound`, `inbound`, `evento`)
 - Pipeline de estágios: `new`, `contacted`, `qualified`, `proposal`, `won`, `lost`
 - Lead scoring (0–100) e valor estimado do negócio
 - Filtros por estágio, fonte, vendedor responsável e score mínimo
 
-### 📅 Reuniões de venda (`/meetings`)
+### Reuniões de venda (`/meetings`)
 - Agendamento com data/hora, duração e participantes
 - Pauta da reunião e lista de presentes
 - Resultado: `agendada`, `realizada`, `reagendada`, `cancelada`, `não compareceu`
 - Próximo follow-up e listagem de follow-ups pendentes
 
-### 📄 Fechamento de contratos (`/contracts`)
+### Fechamento de contratos (`/contracts`)
 - Criação de propostas vinculadas a um lead (e opcionalmente à reunião que a gerou)
 - Templates: `standard`, `enterprise`, `partner`
 - Status do contrato: `rascunho`, `enviado`, `assinado`, `cancelado`, `expirado`
@@ -196,4 +198,4 @@ Este projeto está licenciado sob a [MIT License](LICENSE).
 
 ---
 
-Feito com ❤️ pela Chronokairo.
+Feito com dedicação pela Chronokairo.

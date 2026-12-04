@@ -1,6 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img">
-  <rect width="1024" height="1024" rx="224" fill="#0A0A0A"/>
-  <g fill="#F0EFEB" stroke="#F0EFEB" stroke-linecap="round" stroke-linejoin="round">
-<path d="M208 288 H816 L576 560 V800 L448 736 V560Z" fill="none" stroke-width="64" stroke-linejoin="round"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#2563eb;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#7c3aed;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <!-- Fundo limpo (transparente) -->
+  <!-- Símbolo: funil de vendas + conexão -->
+  <path d="M60 40 L140 40 L140 160 L60 160 Z" fill="none" stroke="url(#grad)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M100 40 L100 160" stroke="#e2e8f0" stroke-width="3" stroke-linecap="round"/>
+  <path d="M70 70 L100 100 L130 70" fill="none" stroke="url(#grad)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="100" r="6" fill="url(#grad)"/>
+  <circle cx="70" cy="70" r="4" fill="#cbd5e1"/>
+  <circle cx="130" cy="70" r="4" fill="#cbd5e1"/>
+  <!-- Linhas de conexão (rede de vendas) -->
+  <path d="M100 130 L100 160" stroke="#e2e8f0" stroke-width="3" stroke-linecap="round"/>
+  <path d="M85 145 L100 160 L115 145" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="160" r="5" fill="#e2e8f0"/>
+  <circle cx="85" cy="145" r="3" fill="#94a3b8"/>
+  <circle cx="115" cy="145" r="3" fill="#94a3b8"/>
 </svg>
