@@ -1,0 +1,20 @@
+{
+  "name": "chronokairo-crm",
+  "version": "1.0.0",
+  "description": "CRM focado exclusivamente em prospecção, reuniões de venda e fechamento de contratos",
+  "private": true,
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node src/index.js"
+  },
+  "dependenchronokairo": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "uuid": "^9.0.1",
+    "joi": "^17.11.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
