@@ -6,23 +6,16 @@
   "scripts": {
     "start": "node src/index.js",
     "dev": "node src/index.js",
-    "build": "next build",
-    "typecheck": "tsc --noEmit"
+    "agents": "node crons/cron-runner.js",
+    "local:up": "bash scripts/start-local.sh"
   },
-  "dependenchronokairo": {
-    "@supabase/supabase-js": "^2.120.0",
+  "dependencies": {
+    "express": "^4.18.2",
     "cors": "^2.8.5",
     "dotenv": "^16.3.1",
-    "express": "^4.18.2",
-    "joi": "^17.11.0",
-    "next": "16.5.0",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0",
     "uuid": "^9.0.1",
-    "@chronokairo/observability": "file:../../packages/observability",
-    "@chronokairo/outreach": "file:../../packages/outreach",
-    "@chronokairo/ai": "file:../../packages/ai",
-    "@chronokairo/typescript-config": "file:../../packages/typescript-config"
+    "joi": "^17.11.0",
+    "node-cron": "^3.0.3"
   },
   "engines": {
     "node": ">=18"

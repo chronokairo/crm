@@ -146,6 +146,95 @@ Health check: `GET /health`
 | `PATCH` | `/contracts/:id/status` | Altera status (`draft/sent/signed/cancelled/expired`) |
 | `GET` | `/contracts/summary/closing` | Resumo de fechamento (valor total, taxa de conversão) |
 
+
+
+## Uso local + Crons de Agents
+
+O Chronokairo CRM foi projetado para rodar como **aplicativo local** (apenas `localhost`) com **agents** que executam tarefas automaticamente via `cron`.
+
+### Arquitetura local
+
+A API Express roda apenas em `127.0.0.1` (não expõe portas na rede externa). Os agents acessam a API localmente via `fetch`.
+
+```
+┌─────────────┐      HTTP (localhost)      ┌──────────────────┐
+│   Agent     │ ─────────────────────────> │  CRM API (Express) │
+│  (cron)     │                            │  /leads           │
+│             │                            │  /meetings        │
+└─────────────┘                            │  /contracts       │
+                                           └──────────────────┘
+                                               │
+                                               v
+                                           Supabase (Postgres)
+```
+
+### 1. Inicie a aplicação local
+
+```bash
+cp .env.example .env
+# preencha SUPABASE_URL e SUPABASE_ANON_KEY no .env
+
+bash scripts/start-local.sh
+```
+
+A API ficará disponível em `http://127.0.0.1:3000`.
+
+### 2. Inicie os agents (crons)
+
+Em outro terminal:
+
+```bash
+bash scripts/start-agents.sh
+```
+
+Os agents disparam periodicamente (padrão: a cada 5 minutos):
+
+| Agent | O que faz |
+|-------|-----------|
+| **prospecting** | Qualifica leads novos (`new → contacted/qualified/lost`) e agenda reuniões para leads qualificados |
+| **meetings** | Marca reuniões agendadas como realizadas (`held`) e cria follow-up automático |
+| **contracts** | Cria contratos (`draft → sent`) para leads em estágio de proposta |
+
+### 3. Configurar via crontab do sistema (opcional)
+
+Se preferir rodar os agents através do `crontab` do Ubuntu em vez do `cron-runner`:
+
+```bash
+# Abre o crontab do usuário
+crontab -e
+
+# Adicione (exemplo: a cada 10 minutos)
+*/10 * * * * /usr/bin/node /caminho/para/chronokairo-crm/crons/prospecting-agent.js
+*/10 * * * * /usr/bin/node /caminho/para/chronokairo-crm/crons/meeting-agent.js
+*/10 * * * * /usr/bin/node /caminho/para/chronokairo-crm/crons/contract-agent.js
+```
+
+### Variáveis de ambiente (.env)
+
+| Variável | Padrão | Descrição |
+|----------|--------|-----------|
+| `HOST` | `127.0.0.1` | Endereço onde a API escuta (use apenas localhost) |
+| `PORT` | `3000` | Porta da API local |
+| `CRON_INTERVAL_SECONDS` | `300` | Intervalo entre execuções dos agents (segundos) |
+| `ENABLED_AGENTS` | `prospecting,meetings,contracts` | Agents ativos, separados por vírgula |
+| `CRM_BASE_URL` | `http://127.0.0.1:3000` | URL base que os agents chamam |
+
+### Estrutura de arquivos
+
+```
+crons/
+├── cron-runner.js          # Orquestra os agents com node-cron
+├── prospecting-agent.js    # Agent de prospecção (leads)
+├── meeting-agent.js        # Agent de reuniões de venda
+└── contract-agent.js       # Agent de fechamento de contratos
+scripts/
+├── start-local.sh          # Inicia apenas a API local
+└── start-agents.sh         # Inicia apenas os agents
+```
+
+> Dica: para uso puramente local, não é necessário instalar Caddy, Nginx ou expor portas. A aplicação e os agents se comunicam exclusivamente via `localhost`.
+
+
 ## Estrutura do projeto
 
 ```text

@@ -8,6 +8,7 @@ const contractsRoutes = require('./contracts/routes');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+const HOST = process.env.HOST || '127.0.0.1'; // uso local por padrão
 
 app.use(cors());
 app.use(express.json());
@@ -31,9 +32,10 @@ app.use((err, req, res, next) => {
   res.status(500).json({ error: 'Erro interno do servidor' });
 });
 
-app.listen(PORT, () => {
-  console.log(`Chronokairo CRM rodando na porta ${PORT}`);
+app.listen(PORT, HOST, () => {
+  console.log(`Chronokairo CRM rodando em http://${HOST}:${PORT}`);
   console.log('Módulos: /leads (prospecção) | /meetings (reuniões) | /contracts (contratos)');
+  console.log('Modo: uso local (apenas localhost)');
 });
 
 module.exports = app;
