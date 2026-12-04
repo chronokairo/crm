@@ -1,62 +1,78 @@
-const db = require('../shared/database');
+const { supabaseAdmin } = require('../shared/supabase');
 const { leadSchema, validate } = require('../shared/models');
 
+const TABLE = 'leads';
+
 /**
- * Controlador de Prospecção.
+ * Controlador de Prospecção (Supabase).
  * Gerencia leads: cadastro, listagem, atualização de estágio e score.
  * Foco exclusivo: captação e qualificação de leads.
  */
 
-function listLeads(req, res) {
+async function listLeads(req, res) {
   const { stage, source, owner, minScore } = req.query;
-  let leads = db.collection('leads');
 
-  if (stage) leads = leads.filter((l) => l.stage === stage);
-  if (source) leads = leads.filter((l) => l.source === source);
-  if (owner) leads = leads.filter((l) => l.owner === owner);
+  let query = supabaseAdmin.from(TABLE).select('*', { count: 'exact' });
+
+  if (stage) query = query.eq('stage', stage);
+  if (source) query = query.eq('source', source);
+  if (owner) query = query.eq('owner', owner);
   if (minScore) {
     const score = Number(minScore);
-    if (!isNaN(score)) leads = leads.filter((l) => (l.score || 0) >= score);
+    if (!isNaN(score)) query = query.gte('score', score);
   }
 
-  // Ordena por score desc, depois por data de criação
-  leads.sort((a, b) => (b.score || 0) - (a.score || 0) || new Date(b.createdAt) - new Date(a.createdAt));
+  query = query.order('score', { ascending: false }).order('created_at', { ascending: false });
 
-  res.json({ total: leads.length, leads });
+  const { data, error, count } = await query;
+
+  if (error) return res.status(500).json({ error: error.message });
+
+  res.json({ total: count || 0, leads: data || [] });
 }
 
-function getLead(req, res) {
-  const lead = db.findById('leads', req.params.id);
-  if (!lead) return res.status(404).json({ error: 'Lead não encontrado' });
-  res.json(lead);
+async function getLead(req, res) {
+  const { data, error } = await supabaseAdmin.from(TABLE).select('*').eq('id', req.params.id).single();
+
+  if (error) return res.status(404).json({ error: 'Lead não encontrado' });
+  res.json(data);
 }
 
-function createLead(req, res) {
-  const { error, value } = validate(leadSchema, req.body);
-  if (error) {
-    const details = error.details.map((d) => d.message);
+async function createLead(req, res) {
+  const { error: valError, value } = validate(leadSchema, req.body);
+  if (valError) {
+    const details = valError.details.map((d) => d.message);
     return res.status(400).json({ error: 'Dados inválidos', details });
   }
 
-  const lead = db.insert('leads', value);
-  res.status(201).json(lead);
+  const { data, error } = await supabaseAdmin.from(TABLE).insert([value]).select().single();
+
+  if (error) return res.status(500).json({ error: error.message });
+  res.status(201).json(data);
 }
 
-function updateLead(req, res) {
-  const { error, value } = validate(leadSchema, req.body);
-  if (error) {
-    const details = error.details.map((d) => d.message);
+async function updateLead(req, res) {
+  const { error: valError, value } = validate(leadSchema, req.body);
+  if (valError) {
+    const details = valError.details.map((d) => d.message);
     return res.status(400).json({ error: 'Dados inválidos', details });
   }
 
-  const lead = db.update('leads', req.params.id, value);
-  if (!lead) return res.status(404).json({ error: 'Lead não encontrado' });
-  res.json(lead);
+  const { data, error } = await supabaseAdmin
+    .from(TABLE)
+    .update(value)
+    .eq('id', req.params.id)
+    .select()
+    .single();
+
+  if (error) return res.status(404).json({ error: 'Lead não encontrado' });
+  res.json(data);
 }
 
-function deleteLead(req, res) {
-  const removed = db.remove('leads', req.params.id);
-  if (!removed) return res.status(404).json({ error: 'Lead não encontrado' });
+async function deleteLead(req, res) {
+  const { error } = await supabaseAdmin.from(TABLE).delete().eq('id', req.params.id);
+
+  if (error) return res.status(404).json({ error: 'Lead não encontrado' });
   res.status(204).send();
 }
 
@@ -64,7 +80,7 @@ function deleteLead(req, res) {
  * Atualiza apenas o estágio e score do lead (funil de prospecção).
  * Estágios: new -> contacted -> qualified -> proposal -> won/lost
  */
-function updateLeadStage(req, res) {
+async function updateLeadStage(req, res) {
   const { stage, score } = req.body;
   const validStages = ['new', 'contacted', 'qualified', 'proposal', 'lost', 'won'];
 
@@ -82,9 +98,15 @@ function updateLeadStage(req, res) {
     changes.score = s;
   }
 
-  const lead = db.update('leads', req.params.id, changes);
-  if (!lead) return res.status(404).json({ error: 'Lead não encontrado' });
-  res.json(lead);
+  const { data, error } = await supabaseAdmin
+    .from(TABLE)
+    .update(changes)
+    .eq('id', req.params.id)
+    .select()
+    .single();
+
+  if (error) return res.status(404).json({ error: 'Lead não encontrado' });
+  res.json(data);
 }
 
 module.exports = {

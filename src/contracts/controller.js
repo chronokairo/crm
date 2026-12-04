@@ -1,57 +1,75 @@
-const db = require('../shared/database');
+const { supabaseAdmin } = require('../shared/supabase');
 const { contractSchema, validate } = require('../shared/models');
 
+const TABLE = 'contracts';
+
 /**
- * Controlador de Fechamento de Contratos.
+ * Controlador de Fechamento de Contratos (Supabase).
  * Gerencia propostas, status de assinatura e fechamento de negócios.
  * Foco exclusivo: conversão de proposta em contrato assinado.
  */
 
-function listContracts(req, res) {
+async function listContracts(req, res) {
   const { leadId, meetingId, status, owner } = req.query;
-  let contracts = db.collection('contracts');
 
-  if (leadId) contracts = contracts.filter((c) => c.leadId === leadId);
-  if (meetingId) contracts = contracts.filter((c) => c.meetingId === meetingId);
-  if (status) contracts = contracts.filter((c) => c.status === status);
-  if (owner) contracts = contracts.filter((c) => c.owner === owner);
+  let query = supabaseAdmin.from(TABLE).select('*', { count: 'exact' });
 
-  contracts.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
-  res.json({ total: contracts.length, contracts });
+  if (leadId) query = query.eq('lead_id', leadId);
+  if (meetingId) query = query.eq('meeting_id', meetingId);
+  if (status) query = query.eq('status', status);
+  if (owner) query = query.eq('owner', owner);
+
+  query = query.order('created_at', { ascending: false });
+
+  const { data, error, count } = await query;
+
+  if (error) return res.status(500).json({ error: error.message });
+
+  res.json({ total: count || 0, contracts: data || [] });
 }
 
-function getContract(req, res) {
-  const contract = db.findById('contracts', req.params.id);
-  if (!contract) return res.status(404).json({ error: 'Contrato não encontrado' });
-  res.json(contract);
+async function getContract(req, res) {
+  const { data, error } = await supabaseAdmin.from(TABLE).select('*').eq('id', req.params.id).single();
+
+  if (error) return res.status(404).json({ error: 'Contrato não encontrado' });
+  res.json(data);
 }
 
-function createContract(req, res) {
-  const { error, value } = validate(contractSchema, req.body);
-  if (error) {
-    const details = error.details.map((d) => d.message);
+async function createContract(req, res) {
+  const { error: valError, value } = validate(contractSchema, req.body);
+  if (valError) {
+    const details = valError.details.map((d) => d.message);
     return res.status(400).json({ error: 'Dados inválidos', details });
   }
 
-  const contract = db.insert('contracts', value);
-  res.status(201).json(contract);
+  const { data, error } = await supabaseAdmin.from(TABLE).insert([value]).select().single();
+
+  if (error) return res.status(500).json({ error: error.message });
+  res.status(201).json(data);
 }
 
-function updateContract(req, res) {
-  const { error, value } = validate(contractSchema, req.body);
-  if (error) {
-    const details = error.details.map((d) => d.message);
+async function updateContract(req, res) {
+  const { error: valError, value } = validate(contractSchema, req.body);
+  if (valError) {
+    const details = valError.details.map((d) => d.message);
     return res.status(400).json({ error: 'Dados inválidos', details });
   }
 
-  const contract = db.update('contracts', req.params.id, value);
-  if (!contract) return res.status(404).json({ error: 'Contrato não encontrado' });
-  res.json(contract);
+  const { data, error } = await supabaseAdmin
+    .from(TABLE)
+    .update(value)
+    .eq('id', req.params.id)
+    .select()
+    .single();
+
+  if (error) return res.status(404).json({ error: 'Contrato não encontrado' });
+  res.json(data);
 }
 
-function deleteContract(req, res) {
-  const removed = db.remove('contracts', req.params.id);
-  if (!removed) return res.status(404).json({ error: 'Contrato não encontrado' });
+async function deleteContract(req, res) {
+  const { error } = await supabaseAdmin.from(TABLE).delete().eq('id', req.params.id);
+
+  if (error) return res.status(404).json({ error: 'Contrato não encontrado' });
   res.status(204).send();
 }
 
@@ -59,7 +77,7 @@ function deleteContract(req, res) {
  * Atualiza o status do contrato.
  * Fluxo: draft -> sent -> signed | cancelled | expired
  */
-function updateContractStatus(req, res) {
+async function updateContractStatus(req, res) {
   const { status, signedAt } = req.body;
   const validStatuses = ['draft', 'sent', 'signed', 'cancelled', 'expired'];
 
@@ -68,22 +86,32 @@ function updateContractStatus(req, res) {
   }
 
   const changes = { status };
-  if (status === 'signed') changes.signedAt = signedAt || new Date().toISOString();
+  if (status === 'signed') changes.signed_at = signedAt || new Date().toISOString();
 
-  const contract = db.update('contracts', req.params.id, changes);
-  if (!contract) return res.status(404).json({ error: 'Contrato não encontrado' });
-  res.json(contract);
+  const { data, error } = await supabaseAdmin
+    .from(TABLE)
+    .update(changes)
+    .eq('id', req.params.id)
+    .select()
+    .single();
+
+  if (error) return res.status(404).json({ error: 'Contrato não encontrado' });
+  res.json(data);
 }
 
 /**
  * Resumo de fechamento (pipeline de vendas): total de propostas, assinadas,
  * valor total fechado e taxa de conversão.
  */
-function closingSummary(req, res) {
-  const contracts = db.collection('contracts');
+async function closingSummary(req, res) {
+  const { data, error } = await supabaseAdmin.from(TABLE).select('status, value');
+
+  if (error) return res.status(500).json({ error: error.message });
+
+  const contracts = data || [];
   const total = contracts.length;
   const signed = contracts.filter((c) => c.status === 'signed');
-  const signedValue = signed.reduce((sum, c) => sum + (c.value || 0), 0);
+  const signedValue = signed.reduce((sum, c) => sum + Number(c.value || 0), 0);
   const conversionRate = total > 0 ? ((signed.length / total) * 100).toFixed(2) : 0;
 
   res.json({
