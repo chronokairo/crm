@@ -5,7 +5,9 @@
   "private": true,
   "scripts": {
     "start": "node src/index.js",
-    "dev": "node src/index.js"
+    "dev": "node src/index.js",
+    "build": "next build",
+    "typecheck": "tsc --noEmit"
   },
   "dependenchronokairo": {
     "@supabase/supabase-js": "^2.120.0",
@@ -13,7 +15,14 @@
     "dotenv": "^16.3.1",
     "express": "^4.18.2",
     "joi": "^17.11.0",
-    "uuid": "^9.0.1"
+    "next": "16.4.4",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "uuid": "^9.0.1",
+    "@chronokairo/observability": "file:../../packages/observability",
+    "@chronokairo/outreach": "file:../../packages/outreach",
+    "@chronokairo/ai": "file:../../packages/ai",
+    "@chronokairo/typescript-config": "file:../../packages/typescript-config"
   },
   "engines": {
     "node": ">=18"
