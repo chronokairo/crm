@@ -1,0 +1,1 @@
+export { CHRONOKAT } from './persona';

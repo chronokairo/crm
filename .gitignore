@@ -1,7 +1,54 @@
-node_modules/
-.env
-.env.local
-*.log
-dist/
-build/
+# dependenchronokairo
+/node_modules
+/.pnp
+.pnp.js
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# port iOS: payload e artefatos de build são gerados
+/ios/Payload/
+/ios/artifacts/
+/.playwright-mcp/
+
+# production
+/build
+
+# misc
 .DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# local env files
+/private-data/
+# planilhas/PDFs de prospecção contêm dados pessoais (CNPJ/telefone)
+/*.pdf
+# artefatos do `supabase link`
+/supabase/.temp/
+.env*.local
+.env
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# python (vendor-patches)
+__pycache__/
+
+node_modules/
+.next/
+out/
+dist/
+.turbo/
+coverage/
+*.tsbuildinfo
+.env*
+!.env.example

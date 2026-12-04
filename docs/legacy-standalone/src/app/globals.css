@@ -1,0 +1,9 @@
+@import "tailwindcss";
+@import "./platform-tokens.css";
+/* Novos tokens do pacote ui individual (mesma linhagem; valores idênticos) */
+@import "../../shared/ui/src/styles/native.css";
+@import "../../config/theme.css";
+/* Scans: pacotes @chronokairo individuais (o src/ do próprio CRM é detectado automaticamente) */
+@source "../../shared/ui/src";
+@source "../../shared/auth/src";
+@source "../../src/**/*.{ts,tsx}";

@@ -1,0 +1,408 @@
+{
+  "sources": 50,
+  "unique_imported_files": 50,
+  "dispositions": {
+    "imported": 46,
+    "sanitized-rewritten": 1,
+    "sanitized": 1,
+    "generated-inventory": 1,
+    "generated-doc": 1
+  },
+  "private_backup_archive_sha256": "b2ce164fb1d9c6686b2cbd0b457107cfd2cb62a6d058e9345b25ae8acd1a5f94",
+  "records": [
+    {
+      "source": "/home/chronoagent/crm-backend/conf/crm-auth.service",
+      "destination": "infra/vps-backend/systemd/crm-auth.service",
+      "source_sha256": "e231468b71af918b332dd5c4d586f72608109b8b17e244a9f8e51f7162597a1a",
+      "output_sha256": "e231468b71af918b332dd5c4d586f72608109b8b17e244a9f8e51f7162597a1a",
+      "disposition": "imported",
+      "mode": 384
+    },
+    {
+      "source": "/home/chronoagent/crm-backend/conf/crm-postgrest.service",
+      "destination": "infra/vps-backend/systemd/crm-postgrest.service",
+      "source_sha256": "c56bc697c68b426a55a0198beaf6316ffd2bcd6888888ecb8d5ca99c33a2a965",
+      "output_sha256": "c56bc697c68b426a55a0198beaf6316ffd2bcd6888888ecb8d5ca99c33a2a965",
+      "disposition": "imported",
+      "mode": 384
+    },
+    {
+      "source": "/home/chronoagent/crm-backend/conf/nginx-crm-2053",
+      "destination": "infra/vps-backend/nginx/crm-2053.conf",
+      "source_sha256": "6e5e31f500ae404897a17d8ca790531b7c60e7912362fcef5fb53f697b0d2a9c",
+      "output_sha256": "6e5e31f500ae404897a17d8ca790531b7c60e7912362fcef5fb53f697b0d2a9c",
+      "disposition": "imported",
+      "mode": 420
+    },
+    {
+      "source": "/home/chronoagent/crm-backend/conf/crm-api.sh",
+      "destination": "infra/vps-backend/scripts/crm-api.sh",
+      "output_sha256": "33d6041063e040171c47b77c3ae80b879eb9c373debcdcf5dbdf480b37546ea5",
+      "disposition": "sanitized-rewritten",
+      "mode": 493
+    },
+    {
+      "source": "/home/chronoagent/crm-backend/conf/crm-cert-sync.sh",
+      "destination": "infra/vps-backend/scripts/crm-cert-sync.sh",
+      "output_sha256": "34e627b15274e4e4f57ecf798f23faceb7cb60f9492031d7317f6cfba62757e8",
+      "disposition": "sanitized",
+      "mode": 420
+    },
+    {
+      "source": "/home/chronoagent/crm-backend/easypanel/docker-compose.yml",
+      "destination": "infra/vps-backend/easypanel/docker-compose.yml",
+      "source_sha256": "54fe4ff76c0c8a0ef1a36c3c9a0b68b550621c5961d053e0e3bfa5ffc3edfa0f",
+      "output_sha256": "54fe4ff76c0c8a0ef1a36c3c9a0b68b550621c5961d053e0e3bfa5ffc3edfa0f",
+      "disposition": "imported",
+      "mode": 420
+    },
+    {
+      "source": "/home/chronoagent/crm-backend/easypanel/gateway/nginx.conf",
+      "destination": "infra/vps-backend/easypanel/gateway-nginx.conf",
+      "source_sha256": "176cb568fd7493232fb19e9c6ad836c0893df7d2681c5f4d2326fb2834a33022",
+      "output_sha256": "176cb568fd7493232fb19e9c6ad836c0893df7d2681c5f4d2326fb2834a33022",
+      "disposition": "imported",
+      "mode": 420
+    },
+    {
+      "source": "/home/chronoagent/crm-backend/easypanel/initdb/20260817040000_devops_deploy_features.sql",
+      "destination": "infra/vps-backend/easypanel/initdb/20260817040000_devops_deploy_features.sql",
+      "source_sha256": "520657af2891258244abeaf29ae89aeaab86f2d1ef4332799c037e9c706aa062",
+      "output_sha256": "855b5c5bae88850d5a5d17ef12cb840cf059098ad3a0e9e11b6a25214526f001",
+      "disposition": "imported",
+      "mode": 420
+    },
+    {
+      "source": "/home/chronoagent/crm-backend/easypanel/initdb/20260817000000_ssh_keys_vault.sql",
+      "destination": "infra/vps-backend/easypanel/initdb/20260817000000_ssh_keys_vault.sql",
+      "source_sha256": "d8034833f47b206766552a3a7a7aafc252a7a4312d72d1ab58aadb1be93e28d8",
+      "output_sha256": "e2e8b4fa7646c9ba416653c1bed15355831e1c84a60c61ca4ba34e7520f7593e",
+      "disposition": "imported",
+      "mode": 420
+    },
+    {
+      "source": "/home/chronoagent/crm-backend/easypanel/initdb/20260817060000_customers_crm_extension.sql",
+      "destination": "infra/vps-backend/easypanel/initdb/20260817060000_customers_crm_extension.sql",
+      "source_sha256": "4bfd807f5e88fc0df544b5ae10281dc89ec6d20081bed34df19af424fc11e1ad",
+      "output_sha256": "2c58315ef273f8ced7b772000238eb3254d9f87b91becfbb6f6873d16e45736d",
+      "disposition": "imported",
+      "mode": 420
+    },
+    {
+      "source": "/home/chronoagent/crm-backend/easypanel/initdb/20260903020000_transactional_email.sql",
+      "destination": "infra/vps-backend/easypanel/initdb/20260903020000_transactional_email.sql",
+      "source_sha256": "4edba3a5608600cf73b1f13ff0a216c735a3f43277827a80c5a8d9391b2e04bd",
+      "output_sha256": "8741f2f185ff4ca70a7746e8ab667b30fb9ecd8a55eaef0878ddce3b853f3b0c",
+      "disposition": "imported",
+      "mode": 420
+    },
+    {
+      "source": "/home/chronoagent/crm-backend/easypanel/initdb/20260816010000_service_invoice_payment_status.sql",
+      "destination": "infra/vps-backend/easypanel/initdb/20260816010000_service_invoice_payment_status.sql",
+      "source_sha256": "7a5bcc97a166566e7e4ef792f5ae97017de497d35f21a3acdc9dbc32248ff1b8",
+      "output_sha256": "7b6a21e6af52c8b3b5cfc24be3882ef3ef5ed59aae62674c727bd81240572100",
+      "disposition": "imported",
+      "mode": 420
+    },
+    {
+      "source": "/home/chronoagent/crm-backend/easypanel/initdb/20260816020000_invoice_receivable_reconciliation.sql",
+      "destination": "infra/vps-backend/easypanel/initdb/20260816020000_invoice_receivable_reconciliation.sql",
+      "source_sha256": "f778a51657f09ebcd978512f2ca6b80ffe34c714c7f3b574a9dba008efc283d4",
+      "output_sha256": "6c43cfda81254e52124d0675254cb3b78330866755fde2fa0aba1a98bf00b511",
+      "disposition": "imported",
+      "mode": 420
+    },
+    {
+      "source": "/home/chronoagent/crm-backend/easypanel/initdb/20260817003000_teams_sprints_bi_reports.sql",
+      "destination": "infra/vps-backend/easypanel/initdb/20260817003000_teams_sprints_bi_reports.sql",
+      "source_sha256": "91cd29a7506cf1242f4f7c466a800b69f9de3df7df28ca78f87a16b1b29f27bd",
+      "output_sha256": "7b0ce2d1453708dc44f05d976cbb588edd875cdb69f79b26a54d7a01620e1903",
+      "disposition": "imported",
+      "mode": 420
+    },
+    {
+      "source": "/home/chronoagent/crm-backend/easypanel/initdb/20261007210000_support_commercial_gateway.sql",
+      "destination": "infra/vps-backend/easypanel/initdb/20261007210000_support_commercial_gateway.sql",
+      "source_sha256": "ae191b9df445438084f9f8c1fdd4f199b5dda3e18616c30a721d23fe6bdb1ac9",
+      "output_sha256": "ae191b9df445438084f9f8c1fdd4f199b5dda3e18616c30a721d23fe6bdb1ac9",
+      "disposition": "imported",
+      "mode": 420
+    },
+    {
+      "source": "/home/chronoagent/crm-backend/easypanel/initdb/20260817020000_devops_pipelines_monitors.sql",
+      "destination": "infra/vps-backend/easypanel/initdb/20260817020000_devops_pipelines_monitors.sql",
+      "source_sha256": "5637c40e72c93173a31b95773c499190ba6d510bb191debfea8cc7cb0e5ab0aa",
+      "output_sha256": "ae674d506b34130cb2d00471cc6d65db96cc6498e9d01a76d60b3c28a146420a",
+      "disposition": "imported",
+      "mode": 420
+    },
+    {
+      "source": "/home/chronoagent/crm-backend/easypanel/initdb/20260809090000_ai_workspace_schema.sql",
+      "destination": "infra/vps-backend/easypanel/initdb/20260809090000_ai_workspace_schema.sql",
+      "source_sha256": "6e9151e324cdf82d01bf95eecf5da7f1f8810f26eea7f87d42d85e7c8aeab298",
+      "output_sha256": "3b713331ed8440efbee87a79e6c47d965dabd79c81cab0ec339096f3c7fdd5e7",
+      "disposition": "imported",
+      "mode": 420
+    },
+    {
+      "source": "/home/chronoagent/crm-backend/easypanel/initdb/20260816040000_legal_case_document_details.sql",
+      "destination": "infra/vps-backend/easypanel/initdb/20260816040000_legal_case_document_details.sql",
+      "source_sha256": "b6787959317b3d8b4b2caa3daec30b13da7d352de500d8a08c8608e308debce6",
+      "output_sha256": "c5216cbfc86d546fcec9c2818006ecfcac121683c41225ce408f1a2e9240ccbc",
+      "disposition": "imported",
+      "mode": 420
+    },
+    {
+      "source": "/home/chronoagent/crm-backend/easypanel/initdb/20261006040000_ops_records.sql",
+      "destination": "infra/vps-backend/easypanel/initdb/20261006040000_ops_records.sql",
+      "source_sha256": "fcc80d7eb82b9ff06d39a7568ef14afb961383312f987ddb5c4b479d4388f291",
+      "output_sha256": "fcc80d7eb82b9ff06d39a7568ef14afb961383312f987ddb5c4b479d4388f291",
+      "disposition": "imported",
+      "mode": 420
+    },
+    {
+      "source": "/home/chronoagent/crm-backend/easypanel/initdb/20260809020000_core_domain_schema.sql",
+      "destination": "infra/vps-backend/easypanel/initdb/20260809020000_core_domain_schema.sql",
+      "source_sha256": "dde7287839c7d8621eb0107519a6affa90ab1d924e9a420830363ddedf6ca6c6",
+      "output_sha256": "84d7094fc18fdd44e962fc6f36815ef7cf056ee285afd93c497efd9d89800e29",
+      "disposition": "imported",
+      "mode": 420
+    },
+    {
+      "source": "/home/chronoagent/crm-backend/easypanel/initdb/20260819030000_compliance_schema.sql",
+      "destination": "infra/vps-backend/easypanel/initdb/20260819030000_compliance_schema.sql",
+      "source_sha256": "47657923d4a16c1c0828a7604cef3968f6bb810fb18efc9fbf20e61b8a481532",
+      "output_sha256": "7293b8d1c6c68975d584569ba23b9481aa7317eff9adf7194c2227a1d508f836",
+      "disposition": "imported",
+      "mode": 420
+    },
+    {
+      "source": "/home/chronoagent/crm-backend/easypanel/initdb/20260817050000_bank_reconciliation.sql",
+      "destination": "infra/vps-backend/easypanel/initdb/20260817050000_bank_reconciliation.sql",
+      "source_sha256": "ef26618be2f7781f963af7f32cf72571a6367162d4eaf8cbe0b833f67ec0e6e8",
+      "output_sha256": "4575c056fc801965c315f4779d7a9c9fa8271036befdc91cc43ce841772e15b0",
+      "disposition": "imported",
+      "mode": 420
+    },
+    {
+      "source": "/home/chronoagent/crm-backend/easypanel/initdb/20260817010000_devops_rbac_servers.sql",
+      "destination": "infra/vps-backend/easypanel/initdb/20260817010000_devops_rbac_servers.sql",
+      "source_sha256": "9234c711ccc8ab9c929850c72d7efa0864d3cca1cbf5ada786024c43cba3401e",
+      "output_sha256": "032be5500ece1ec39e7d821c6459eb5cbe554e344869160b28a15549f428385f",
+      "disposition": "imported",
+      "mode": 420
+    },
+    {
+      "source": "/home/chronoagent/crm-backend/easypanel/initdb/20261003000000_access_control_and_vault.sql",
+      "destination": "infra/vps-backend/easypanel/initdb/20261003000000_access_control_and_vault.sql",
+      "source_sha256": "d4aef80d9ed0cd433e224eaefdeeab367fe134e3e04ae9ba37239c80e19f2c1b",
+      "output_sha256": "d4aef80d9ed0cd433e224eaefdeeab367fe134e3e04ae9ba37239c80e19f2c1b",
+      "disposition": "imported",
+      "mode": 420
+    },
+    {
+      "source": "/home/chronoagent/crm-backend/easypanel/initdb/20261007190000_crm_sales_workspace.sql",
+      "destination": "infra/vps-backend/easypanel/initdb/20261007190000_crm_sales_workspace.sql",
+      "source_sha256": "c764313ba2f4fab03f7a96072a5a4a230d98e116393d27e5e694c369d1bd1fde",
+      "output_sha256": "c764313ba2f4fab03f7a96072a5a4a230d98e116393d27e5e694c369d1bd1fde",
+      "disposition": "imported",
+      "mode": 420
+    },
+    {
+      "source": "/home/chronoagent/crm-backend/easypanel/initdb/20260817030000_audit_logs.sql",
+      "destination": "infra/vps-backend/easypanel/initdb/20260817030000_audit_logs.sql",
+      "source_sha256": "250f22a481f25ff005d628434d23fea118425ff358a5f180ae0277b5cbca0ceb",
+      "output_sha256": "beb8ca6071c00ffc4f975ddaf4e5570444c32d23cfbd407c6b2e8a03fd10dee3",
+      "disposition": "imported",
+      "mode": 420
+    },
+    {
+      "source": "/home/chronoagent/crm-backend/easypanel/initdb/20260809040000_crm_core_schema.sql",
+      "destination": "infra/vps-backend/easypanel/initdb/20260809040000_crm_core_schema.sql",
+      "source_sha256": "e7af74fb0b4718d8ab4bd912df310c1f3583be7c9b8ace0c3a0fb535172e8c62",
+      "output_sha256": "10405606481393ade4586788b92a5a3c90eefe814a47ea51673bf0c0dfb57558",
+      "disposition": "imported",
+      "mode": 420
+    },
+    {
+      "source": "/home/chronoagent/crm-backend/easypanel/initdb/20260809010000_multitenant_rls_schema.sql",
+      "destination": "infra/vps-backend/easypanel/initdb/20260809010000_multitenant_rls_schema.sql",
+      "source_sha256": "a6d7b298da4496fa57a3408cdbb3384fa5c3b75a55dfc108656f97aaa1b1e749",
+      "output_sha256": "e6cfe6a6abe169c0d086a1415549db7905c90c94f9cf9b0f1d49dde8f7bccffe",
+      "disposition": "imported",
+      "mode": 420
+    },
+    {
+      "source": "/home/chronoagent/crm-backend/easypanel/initdb/9999-zz-onboarding.sql",
+      "destination": "infra/vps-backend/easypanel/initdb/9999-zz-onboarding.sql",
+      "source_sha256": "25b76b0cc9b78aeeec240fb410b450c8089067ee3fe53f14dacb5356b03c93a4",
+      "output_sha256": "25b76b0cc9b78aeeec240fb410b450c8089067ee3fe53f14dacb5356b03c93a4",
+      "disposition": "imported",
+      "mode": 420
+    },
+    {
+      "source": "/home/chronoagent/crm-backend/easypanel/initdb/20261005000000_restrict_support_compliance_rls.sql",
+      "destination": "infra/vps-backend/easypanel/initdb/20261005000000_restrict_support_compliance_rls.sql",
+      "source_sha256": "1774502ed8714270f5ce9f85b518fd1b963730058366f3ce45154d39c370d2c0",
+      "output_sha256": "1774502ed8714270f5ce9f85b518fd1b963730058366f3ce45154d39c370d2c0",
+      "disposition": "imported",
+      "mode": 420
+    },
+    {
+      "source": "/home/chronoagent/crm-backend/easypanel/initdb/20260809030000_finance_core_schema.sql",
+      "destination": "infra/vps-backend/easypanel/initdb/20260809030000_finance_core_schema.sql",
+      "source_sha256": "0a26380d70c808a4554312577330eb631b92ffc98f3f16f4f96ca12eca271ca4",
+      "output_sha256": "1fb4d8632f31a907d1eafc959e2f02b7b499b10e8564760a42b4afb31fb70a61",
+      "disposition": "imported",
+      "mode": 420
+    },
+    {
+      "source": "/home/chronoagent/crm-backend/easypanel/initdb/20260815020000_postgrest_role_grants.sql",
+      "destination": "infra/vps-backend/easypanel/initdb/20260815020000_postgrest_role_grants.sql",
+      "source_sha256": "37dca6935de8d1fd9f42749fc337191b37bca32b8a74e16c37219b96598e1240",
+      "output_sha256": "db57407d005f8e5fb572f8791eff67fbbb0ac0d4375037b089f88cd3e68a4d07",
+      "disposition": "imported",
+      "mode": 420
+    },
+    {
+      "source": "/home/chronoagent/crm-backend/easypanel/initdb/20260819010000_suporte_ativos_schema.sql",
+      "destination": "infra/vps-backend/easypanel/initdb/20260819010000_suporte_ativos_schema.sql",
+      "source_sha256": "97ba3c3323a85cf4e26ec9865e2282986b24308512e7382968da2843e30256d9",
+      "output_sha256": "b04e2728b6157b3a77688aa5dd055d86645012dba2b1ed01d55b05e82c0cf1b9",
+      "disposition": "imported",
+      "mode": 420
+    },
+    {
+      "source": "/home/chronoagent/crm-backend/easypanel/initdb/20260903010000_crm_marketing_email.sql",
+      "destination": "infra/vps-backend/easypanel/initdb/20260903010000_crm_marketing_email.sql",
+      "source_sha256": "309b4c6889b539a75d5184b7b837687831a55a7effffbcd31b7a3dd62bed192f",
+      "output_sha256": "309b4c6889b539a75d5184b7b837687831a55a7effffbcd31b7a3dd62bed192f",
+      "disposition": "imported",
+      "mode": 420
+    },
+    {
+      "source": "/home/chronoagent/crm-backend/easypanel/initdb/20260809000000_core_saas_initial.sql",
+      "destination": "infra/vps-backend/easypanel/initdb/20260809000000_core_saas_initial.sql",
+      "source_sha256": "49cf9eba266d0252d0ab9bb090c47630407f4ecf85cf60de682ee169115f0bcd",
+      "output_sha256": "1f61ea135fb512624c17eab420f46541e76979b9202406f2296c0d6622b2b9ca",
+      "disposition": "imported",
+      "mode": 420
+    },
+    {
+      "source": "/home/chronoagent/crm-backend/easypanel/initdb/20260815030000_organization_metadata.sql",
+      "destination": "infra/vps-backend/easypanel/initdb/20260815030000_organization_metadata.sql",
+      "source_sha256": "6425365b4a705541a44995f872cf004dfa2ab72c510f501434937ba10fb77c98",
+      "output_sha256": "53d4d90ff6666916ed27329d264948c35a45e26826a2a7547eed09a4e5321945",
+      "disposition": "imported",
+      "mode": 420
+    },
+    {
+      "source": "/home/chronoagent/crm-backend/easypanel/initdb/20260815040000_bi_revenue_metrics_fix.sql",
+      "destination": "infra/vps-backend/easypanel/initdb/20260815040000_bi_revenue_metrics_fix.sql",
+      "source_sha256": "76d068059ff16bc9499a92660ec7db4cfbf061c2281fcee4d2d58f8339fa8018",
+      "output_sha256": "9ab8f3e6bbd0bdf073aa5404154e8a8ade0bd25ee7430ed5774f123e19d9215c",
+      "disposition": "imported",
+      "mode": 420
+    },
+    {
+      "source": "/home/chronoagent/crm-backend/easypanel/initdb/20260816030000_legal_cases_schema.sql",
+      "destination": "infra/vps-backend/easypanel/initdb/20260816030000_legal_cases_schema.sql",
+      "source_sha256": "055c62bfa1bd32059aca30393742c1ebf9f46f1a8b61d9af7d3d6cac5fbef1ff",
+      "output_sha256": "3ec1efbd098e2e1e1a5a70f6aebf461b7e854de69e0fddc5b6459b8d47d20302",
+      "disposition": "imported",
+      "mode": 420
+    },
+    {
+      "source": "/home/chronoagent/crm-backend/easypanel/initdb/20260815000000_crm_lead_import_fields.sql",
+      "destination": "infra/vps-backend/easypanel/initdb/20260815000000_crm_lead_import_fields.sql",
+      "source_sha256": "c2ca64cfd539d115ae8a3f2dc58f670b04f1f82b22e869f34c04ba3086c710a2",
+      "output_sha256": "5a7fb4a0e2deb779b8cde9d2871c82b276d7d95bcb4482860f17eb32b174f8bb",
+      "disposition": "imported",
+      "mode": 420
+    },
+    {
+      "source": "/home/chronoagent/crm-backend/easypanel/initdb/20260809050000_contracts_billing_schema.sql",
+      "destination": "infra/vps-backend/easypanel/initdb/20260809050000_contracts_billing_schema.sql",
+      "source_sha256": "8520f761e514472ec6f6b5fca0193278d4a50e51c60c4191378dc1334709b2d1",
+      "output_sha256": "392fe5aadb11ce83ee816d6a4bc7f0d4c8c7ff37b8784bd7fa633b50f64219e5",
+      "disposition": "imported",
+      "mode": 420
+    },
+    {
+      "source": "/home/chronoagent/crm-backend/easypanel/initdb/20260829010000_user_ai_provider_credentials.sql",
+      "destination": "infra/vps-backend/easypanel/initdb/20260829010000_user_ai_provider_credentials.sql",
+      "source_sha256": "ff69ffa7ecd2cf4224aa1b490cf0b417daeda97238683928f0fe316661b9205d",
+      "output_sha256": "90ba365ca5b6b7f3e5af9eaae8e64bfa18508da7810da316bad3df55968a59ee",
+      "disposition": "imported",
+      "mode": 420
+    },
+    {
+      "source": "/home/chronoagent/crm-backend/easypanel/initdb/20260818000000_automation_rules_schema.sql",
+      "destination": "infra/vps-backend/easypanel/initdb/20260818000000_automation_rules_schema.sql",
+      "source_sha256": "92dc42360f0bbb189a9de387d70c45316d9eedb5897f68ba1fa549e52d568285",
+      "output_sha256": "3b072250e5566f174d0f1c156a75106a73f8d3da89fe2ae326f5120104f6fcb2",
+      "disposition": "imported",
+      "mode": 420
+    },
+    {
+      "source": "/home/chronoagent/crm-backend/easypanel/initdb/20260809060000_projects_timesheet_schema.sql",
+      "destination": "infra/vps-backend/easypanel/initdb/20260809060000_projects_timesheet_schema.sql",
+      "source_sha256": "3d7877f5a590fc67cb0f1416b5ed70cab647d1a0f1a501f11724286d2c755fba",
+      "output_sha256": "befabde0e21ea919b1928e3eff7449fb682cc60adcdfa9793ad5233eeec304f4",
+      "disposition": "imported",
+      "mode": 420
+    },
+    {
+      "source": "/home/chronoagent/crm-backend/easypanel/initdb/20260809070000_bi_reporting_views.sql",
+      "destination": "infra/vps-backend/easypanel/initdb/20260809070000_bi_reporting_views.sql",
+      "source_sha256": "098a6ccc7b6c3b9d1d7cc05103d899ff1fc4a1e929b19b1079983e0a2b81c32f",
+      "output_sha256": "38dfc9f5e94ca63b7721b72e90248918425968b875ccc02438c0d60d3ec88f9f",
+      "disposition": "imported",
+      "mode": 420
+    },
+    {
+      "source": "/home/chronoagent/crm-backend/easypanel/initdb/20260815010000_opportunity_internal_registration.sql",
+      "destination": "infra/vps-backend/easypanel/initdb/20260815010000_opportunity_internal_registration.sql",
+      "source_sha256": "7baaae99362d73a4d31861ca5f8dea1ac5b3ca76d0e887054c7c17d8685751be",
+      "output_sha256": "7af68938af12bfc1f237e4b691ab8279b3c254e7cf37e048967e9af6feaece66",
+      "disposition": "imported",
+      "mode": 420
+    },
+    {
+      "source": "/home/chronoagent/crm-backend/easypanel/initdb/20260809080000_ai_tool_audit_schema.sql",
+      "destination": "infra/vps-backend/easypanel/initdb/20260809080000_ai_tool_audit_schema.sql",
+      "source_sha256": "9bbe037b0255957b140a79b69ae27480a493f5bd0593284c4262741c4ac7f61e",
+      "output_sha256": "dc0a5ee4b68c1c6f7db774ce0931ed8158dd49e09166438f0af2680f9c7987f9",
+      "disposition": "imported",
+      "mode": 420
+    },
+    {
+      "source": "/home/chronoagent/crm-backend/easypanel/initdb/20260815050000_project_known_revenue.sql",
+      "destination": "infra/vps-backend/easypanel/initdb/20260815050000_project_known_revenue.sql",
+      "source_sha256": "693701ffc0c7f5f2f9f75662fa544a0a53c585a2749bec6be695b6df6b9172e2",
+      "output_sha256": "44c5b444da5bd025d5ed949fcd5a7f013958dfad71aa8b794ca9714f814567f7",
+      "disposition": "imported",
+      "mode": 420
+    },
+    {
+      "source": "/home/chronoagent/crm-backend/easypanel/initdb/20260816000000_service_invoices_schema.sql",
+      "destination": "infra/vps-backend/easypanel/initdb/20260816000000_service_invoices_schema.sql",
+      "source_sha256": "f45a686990f6beb096842131f985fe20e2fb09595121b2483946299ba030eec5",
+      "output_sha256": "d8ec51ffdca24059b62de3e07cd524dadf7748c703e7ea2fac1ed2562ddc0091",
+      "disposition": "imported",
+      "mode": 420
+    },
+    {
+      "source": "generated",
+      "destination": "infra/vps-backend/RUNTIME-ARTIFACTS.md",
+      "disposition": "generated-inventory",
+      "output_sha256": "a46869189d0e241f5f6b19908c3c1882dbfe6dcc241da03523e0a1557cec4c00"
+    },
+    {
+      "source": "generated",
+      "destination": "infra/vps-backend/README.md",
+      "disposition": "generated-doc",
+      "output_sha256": "bc467ebb7c69656e45d31d15c8b8715cb18f2c8e3a59ada73c52a16e712db4ae"
+    }
+  ]
+}

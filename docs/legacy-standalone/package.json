@@ -1,0 +1,74 @@
+{
+  "name": "@chronokairo/crm",
+  "version": "1.4.2",
+  "private": true,
+  "scripts": {
+    "build": "next build",
+    "deploy": "npm run build && node --experimental-strip-types scripts/pages-deploy.ts",
+    "dev": "next dev -p 3001",
+    "ios:build": "python ios/Tools/iphone_cli/build_and_install.py",
+    "ios:icons": "python ios/Tools/make_icons.py",
+    "ios:stage": "npm run build && python ios/Tools/stage_payload.py",
+    "lint": "eslint .",
+    "seed:b2b": "node --experimental-strip-types scripts/seed_crm_b2b_cnpja.ts",
+    "start": "next start -p 3001",
+    "test": "node --import tsx --test tests/leads.test.tsx tests/sales-workspace.test.tsx tests/icp.test.ts tests/segmentation.test.tsx tests/company-people.test.ts tests/company-branches.test.tsx tests/lead-discovery.test.tsx",
+    "typecheck": "tsc --noEmit",
+    "build:shared": "pnpm --filter \"@chronokairo/crm^...\" run build",
+    "predev": "pnpm build:shared",
+    "prebuild": "pnpm build:shared"
+  },
+  "dependenchronokairo": {
+    "@chronokairo/auth": "workspace:*",
+    "@chronokairo/database": "workspace:*",
+    "@chronokairo/eslint-config": "workspace:*",
+    "@chronokairo/observability": "workspace:*",
+    "@chronokairo/security": "workspace:*",
+    "@chronokairo/ui": "workspace:*",
+    "@noble/ed25519": "^3.2.0",
+    "@supabase/ssr": "^0.6.0",
+    "@supabase/supabase-js": "^2.48.0",
+    "jspdf": "^4.2.1",
+    "next": "^15.5.28",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "supabase": "^2.120.0",
+    "zod": "^4.6.6"
+  },
+  "devDependenchronokairo": {
+    "@chronokairo/typescript-config": "workspace:*",
+    "@tailwindcss/postcss": "^4.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "eslint": "^9.39.5",
+    "jsdom": "^25.0.1",
+    "postcss": "^8.5.28",
+    "tailwindcss": "^4.0.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5.7.0",
+    "wrangler": "^4.147.0",
+    "esbuild": "^0.25.4"
+  },
+  "chronokairo": {
+    "ios": {
+      "productName": "CRM",
+      "bundleId": "com.chronokairo.crm",
+      "urlScheme": "ckapp",
+      "version": "1.4.2",
+      "build": "1",
+      "env": {
+        "STATIC_EXPORT_BUILD": "true"
+      }
+    }
+  },
+  "packageManager": "pnpm@9.12.0",
+  "engines": {
+    "node": ">=24.22.1 <25"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/chronokairo/crm.git"
+  }
+}

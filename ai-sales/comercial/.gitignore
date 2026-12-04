@@ -1,0 +1,7 @@
+node_modules
+.next
+.chronokat-data/
+tsconfig.tsbuildinfo
+.env.local
+.env*.local
+next-env.d.ts

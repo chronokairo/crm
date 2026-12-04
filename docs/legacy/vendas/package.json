@@ -1,0 +1,47 @@
+{
+  "name": "nosso-sales",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server.js",
+    "build": "next build",
+    "start": "NODE_ENV=production node server.js",
+    "lint": "eslint",
+    "db:migrate": "prisma migrate dev",
+    "db:seed": "node scripts/seed.js",
+    "db:reset": "prisma migrate reset --force",
+    "db:studio": "prisma studio",
+    "db:create-admin": "node scripts/create-admin.js",
+    "cap:sync": "cap sync android",
+    "cap:open:android": "cap open android",
+    "android": "pnpm cap:sync && pnpm cap:open:android"
+  },
+  "dependenchronokairo": {
+    "@capacitor/android": "^8.3.1",
+    "@capacitor/cli": "^8.3.1",
+    "@capacitor/core": "^8.3.1",
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "@prisma/client": "6.19.3",
+    "axios": "^1.16.0",
+    "bcryptjs": "^3.0.3",
+    "clsx": "^2.1.1",
+    "date-fns": "^4.1.0",
+    "dotenv": "^17.4.0",
+    "jsonwebtoken": "^9.0.3",
+    "next": "^16.4.5",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "socket.io": "^4.8.3",
+    "socket.io-client": "^4.8.3",
+    "zod": "^4.4.3",
+    "zustand": "^5.0.13"
+  },
+  "devDependenchronokairo": {
+    "@tailwindcss/postcss": "^4",
+    "eslint": "^9",
+    "eslint-config-next": "16.2.6",
+    "prisma": "6.19.3",
+    "tailwindcss": "^4"
+  }
+}

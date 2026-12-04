@@ -1,0 +1,106 @@
+import type { Config } from 'tailwindcss';
+
+const config: Config = {
+  darkMode: 'class',
+  content: ['./src/**/*.{js,ts,jsx,tsx,mdx}', '../shared/src/**/*.{js,ts,jsx,tsx,mdx}'],
+  theme: {
+    extend: {
+      colors: {
+        /* Monocromático papel/tinta; acento CRM (#2563EB) só em ênfase. */
+        primary: '#0a0a0a',
+        'on-primary': '#ffffff',
+        'primary-container': '#f2f2f2',
+        'on-primary-container': '#0a0a0a',
+        'primary-fixed': '#f2f2f2',
+        'primary-fixed-dim': '#dedede',
+        'on-primary-fixed': '#0a0a0a',
+        'on-primary-fixed-variant': '#2b2b2b',
+        'inverse-primary': '#fafafa',
+        'surface-tint': '#0a0a0a',
+
+        secondary: '#2563eb',
+        'on-secondary': '#ffffff',
+        'secondary-container': '#f2f2f2',
+        'on-secondary-container': '#0a0a0a',
+        'secondary-fixed': '#f2f2f2',
+        'secondary-fixed-dim': '#dedede',
+        'on-secondary-fixed': '#0a0a0a',
+        'on-secondary-fixed-variant': '#2b2b2b',
+
+        tertiary: '#2b2b2b',
+        'on-tertiary': '#ffffff',
+        'tertiary-container': '#ececec',
+        'on-tertiary-container': '#0a0a0a',
+        'tertiary-fixed': '#f2f2f2',
+        'tertiary-fixed-dim': '#dedede',
+        'on-tertiary-fixed': '#0a0a0a',
+        'on-tertiary-fixed-variant': '#2b2b2b',
+
+        /* Erro por peso/contorno, não por cor. */
+        error: '#0a0a0a',
+        'on-error': '#ffffff',
+        'error-container': '#f2f2f2',
+        'on-error-container': '#0a0a0a',
+
+        surface: '#fafafa',
+        'on-surface': '#0a0a0a',
+        'surface-variant': '#ececec',
+        'on-surface-variant': '#626262',
+        'surface-container-lowest': '#ffffff',
+        'surface-container-low': '#fafafa',
+        'surface-container': '#f2f2f2',
+        'surface-container-high': '#ececec',
+        'surface-container-highest': '#dedede',
+        'surface-bright': '#ffffff',
+        'surface-dim': '#ececec',
+        'inverse-surface': '#0a0a0a',
+        'inverse-on-surface': '#fafafa',
+        background: '#fafafa',
+        'on-background': '#0a0a0a',
+
+        outline: '#a3a3a3',
+        'outline-variant': '#dedede',
+      },
+      borderRadius: {
+        DEFAULT: '0.25rem',
+        lg: '0.5rem',
+        xl: '0.75rem',
+        full: '9999px',
+      },
+      spacing: {
+        'chat-gap': '12px',
+        'container-max': '1200px',
+        'section-padding': '64px',
+        'margin-desktop': '40px',
+        gutter: '24px',
+        'margin-mobile': '16px',
+        base: '8px',
+      },
+      fontFamily: {
+        'headline-lg-mobile': ['Inter', 'sans-serif'],
+        'label-md': ['"Inter Variable"', 'Inter', 'sans-serif'],
+        'body-lg': ['Inter', 'sans-serif'],
+        'headline-lg': ['Inter', 'sans-serif'],
+        button: ['Inter', 'sans-serif'],
+        'body-md': ['Inter', 'sans-serif'],
+        'display-lg': ['Inter', 'sans-serif'],
+        'headline-md': ['Inter', 'sans-serif'],
+        'body-sm': ['Inter', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', fontWeight: '700' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0.02em', fontWeight: '500' }],
+        'body-lg': ['18px', { lineHeight: '28px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.01em', fontWeight: '700' }],
+        button: ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.02em', fontWeight: '500' }],
+        'headline-md': ['24px', { lineHeight: '32px', fontWeight: '600' }],
+        'body-sm': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+      },
+    },
+  },
+  plugins: [],
+};
+
+export default config;

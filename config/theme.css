@@ -1,0 +1,90 @@
+/*
+ * Tema do design system para o Tailwind v4.
+ *
+ * Os apps usavam o tema no formato do Tailwind v3 (`tailwind.config.mjs` +
+ * `designTokens`), que o runtime v4 ignora: as classes `text-primary`,
+ * `font-display-lg` etc. nunca eram geradas e as paginas saiam sem estilo.
+ *
+ * Aqui o tema vira `@theme inline`: as cores apontam para as variaveis de
+ * runtime do CSS do platform (`--color-*`), que trocam de tema sem recompilar,
+ * e a escala tipografica volta com os valores do design system.
+ *
+ * O `inline` e o que permite a referencia a variavel de runtime: sem ele, o
+ * Tailwind copiaria o valor para o `:root` e a troca de tema em tempo de
+ * execucao pararia de funcionar.
+ */
+@theme inline {
+  /* Cores: mesma familia do CSS do platform. */
+  --color-primary: var(--color-primary);
+  --color-primary-foreground: var(--color-primary-foreground);
+  --color-primary-hover: var(--color-primary-hover);
+  --color-secondary: var(--color-secondary);
+  --color-secondary-foreground: var(--color-secondary-foreground);
+  --color-accent: var(--color-accent);
+  --color-accent-foreground: var(--color-accent-foreground);
+  --color-background: var(--color-background);
+  --color-foreground: var(--color-foreground);
+  --color-on-background: var(--color-on-background);
+  --color-surface: var(--color-surface);
+  --color-surface-container: var(--color-surface-container);
+  --color-surface-container-low: var(--color-surface-container-low);
+  --color-surface-container-high: var(--color-surface-container-high);
+  --color-surface-container-highest: var(--color-surface-container-highest);
+  --color-on-surface: var(--color-on-surface);
+  --color-on-surface-variant: var(--color-on-surface-variant);
+  --color-outline: var(--color-outline);
+  --color-outline-variant: var(--color-outline-variant);
+  --color-muted: var(--color-muted);
+  --color-muted-foreground: var(--color-muted-foreground);
+  --color-border: var(--color-border);
+  --color-input: var(--color-input);
+  --color-ring: var(--color-ring);
+  --color-card: var(--color-card);
+  --color-card-foreground: var(--color-card-foreground);
+  --color-popover: var(--color-popover);
+  --color-popover-foreground: var(--color-popover-foreground);
+  --color-destructive: var(--color-destructive);
+  --color-on-primary: var(--color-on-primary);
+  --color-sidebar-primary: var(--color-sidebar-primary);
+  --color-sidebar-accent: var(--color-sidebar-accent);
+  --color-sidebar-border: var(--color-sidebar-border);
+  --color-sidebar-foreground: var(--color-sidebar-foreground);
+
+  /* Tipografia do design system (era o `fontSize` do Tailwind v3). */
+  --text-headline-md: 24px;
+  --text-headline-md--line-height: 32px;
+  --text-headline-md--letter-spacing: -0.01em;
+  --text-headline-md--font-weight: 600;
+  --text-headline-sm: 20px;
+  --text-headline-sm--line-height: 28px;
+  --text-headline-sm--font-weight: 600;
+  --text-display-lg: 36px;
+  --text-display-lg--line-height: 44px;
+  --text-display-lg--letter-spacing: -0.02em;
+  --text-display-lg--font-weight: 700;
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 24px;
+  --text-body-lg--font-weight: 400;
+  --text-body-md: 14px;
+  --text-body-md--line-height: 20px;
+  --text-body-md--font-weight: 400;
+  --text-label-md: 12px;
+  --text-label-md--line-height: 16px;
+  --text-label-md--letter-spacing: 0.05em;
+  --text-label-md--font-weight: 600;
+  --text-data-tabular: 13px;
+  --text-data-tabular--line-height: 18px;
+  --text-data-tabular--font-weight: 400;
+
+  /* Familias: a do design system (o runtime do platform) e a de dados. */
+  --font-sans: var(--font-family-sans);
+  --font-serif: var(--font-family-serif);
+  --font-display: var(--font-family-display);
+  --font-headline-md: var(--font-family-sans);
+  --font-headline-sm: var(--font-family-sans);
+  --font-body-lg: var(--font-family-sans);
+  --font-body-md: var(--font-family-sans);
+  --font-label-md: var(--font-family-sans);
+  --font-data-tabular: var(--font-family-mono);
+  --font-display-lg: var(--font-family-display);
+}

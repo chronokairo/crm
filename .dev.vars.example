@@ -1,0 +1,8 @@
+# Server only. Never use NEXT_PUBLIC_ for any of these values.
+SUPABASE_URL="https://eufyppwpnxmxeinabwyi.supabase.co"
+SUPABASE_ANON_KEY=""
+SUPABASE_SERVICE_ROLE_KEY=""
+GOOGLE_CLIENT_ID=""
+GOOGLE_CLIENT_SECRET=""
+GMAIL_TOKEN_ENCRYPTION_KEY=""
+CRM_ORIGIN="https://crm.chronokairo.com"

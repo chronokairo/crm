@@ -1,0 +1,27 @@
+{
+  "extends": "@chronokairo/typescript-config/nextjs.json",
+  "compilerOptions": {
+    "strict": false,
+    "jsx": "preserve",
+    "paths": {
+      "@/*": [
+        "./src/*"
+      ]
+    }
+  },
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts"
+  ],
+  "exclude": [
+    "android",
+    "node_modules",
+    "packages",
+    "src/modules/ai-sales/**",
+    "tests/**",
+    "shared"
+  ]
+}

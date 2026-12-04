@@ -1,0 +1,14 @@
+[Unit]
+Description=CRM backend - Supabase Auth (GoTrue)
+After=network-online.target postgresql@15-main.service
+Wants=network-online.target
+
+[Service]
+User=chronoagent
+EnvironmentFile=/home/chronoagent/crm-backend/conf/auth.env
+ExecStart=/home/chronoagent/crm-backend/bin/auth
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

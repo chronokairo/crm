@@ -1,0 +1,15 @@
+ALTER TABLE public.legal_cases
+  ADD COLUMN IF NOT EXISTS source_document_number text,
+  ADD COLUMN IF NOT EXISTS first_recorded_at timestamptz,
+  ADD COLUMN IF NOT EXISTS registration_started_at timestamptz,
+  ADD COLUMN IF NOT EXISTS registration_finished_at timestamptz,
+  ADD COLUMN IF NOT EXISTS occurrence_started_at timestamptz,
+  ADD COLUMN IF NOT EXISTS occurrence_location text,
+  ADD COLUMN IF NOT EXISTS nature_code text,
+  ADD COLUMN IF NOT EXISTS nature_description text,
+  ADD COLUMN IF NOT EXISTS reporting_party jsonb NOT NULL DEFAULT '{}'::jsonb,
+  ADD COLUMN IF NOT EXISTS involved_parties jsonb NOT NULL DEFAULT '[]'::jsonb,
+  ADD COLUMN IF NOT EXISTS witnesses jsonb NOT NULL DEFAULT '[]'::jsonb,
+  ADD COLUMN IF NOT EXISTS narrative text,
+  ADD COLUMN IF NOT EXISTS source_filename text,
+  ADD COLUMN IF NOT EXISTS source_page_count integer CHECK (source_page_count IS NULL OR source_page_count > 0);
